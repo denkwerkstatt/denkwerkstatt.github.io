@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Zahlendetektiv</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/zahlendetektiv.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>🔎 Zahlendetektiv</h1>
+        <p>Welche Zahl suche ich?</p>
+    </header>
+
+    <main>
+
+        <a href="../index.html">← Startseite</a>
+
+        <div class="einstellungen">
+
+            <div class="einstellung">
+
+                <label for="zahlenraum">
+                    Zahlenraum:
+                </label>
+
+                <select id="zahlenraum">
+                    <option value="25">1 bis 25</option>
+                    <option value="50">1 bis 50</option>
+                    <option value="100" selected>1 bis 100</option>
+                </select>
+
+            </div>
+
+            <div class="einstellung">
+
+                <label for="schwierigkeit">
+                    Schwierigkeit:
+                </label>
+
+                <select id="schwierigkeit">
+                    <option value="leicht">Leicht</option>
+                    <option value="mittel" selected>Mittel</option>
+                    <option value="schwer">Schwer</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="spielbereich">
+
+            <div id="zahlenfeld" class="zahlenfeld"></div>
+
+            <div class="hinweisbereich">
+
+                <h2>Hinweise</h2>
+
+                <ol id="hinweise" class="hinweise"></ol>
+
+                <p id="meldung" aria-live="polite"></p>
+
+                <div class="steuerung">
+
+                    <button id="hinweis">
+                        Nächster Hinweis
+                    </button>
+
+                    <button id="neu">
+                        Neue Aufgabe
+                    </button>
+
+                    <button id="loesung">
+                        Lösung anzeigen
+                    </button>
+
+                    <button id="reset">
+                        Zahlen zurücksetzen
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        DenkWerkstatt – Mathematik und Informatik
+    </footer>
+
+</body>
+</html>
