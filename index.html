@@ -3,62 +3,21 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>DenkWerkstatt</title>
 
-    <link rel="stylesheet" href="css/style.css">
-
-    <style>
-        header {
-            position: relative;
-        }
-
-        .language-switcher {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            display: flex;
-            gap: 6px;
-        }
-
-        .language-switcher button {
-            padding: 7px 12px;
-            border: 1px solid rgba(255,255,255,0.6);
-            border-radius: 6px;
-            background: rgba(255,255,255,0.12);
-            color: white;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .language-switcher button:hover {
-            background: rgba(255,255,255,0.3);
-        }
-
-        .language-switcher button.active {
-            background: white;
-            color: #234876;
-        }
-
-        @media (max-width: 600px) {
-            .language-switcher {
-                position: static;
-                justify-content: center;
-                margin-bottom: 15px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/categories.css">
 </head>
 
-<body>
+<body class="dw-page">
 
-    <header>
+    <header class="dw-header">
 
         <div class="language-switcher">
+
             <button type="button"
                     data-language="de"
                     aria-label="Deutsch"
@@ -80,6 +39,7 @@
                     aria-pressed="false">
                 UA
             </button>
+
         </div>
 
         <h1>DenkWerkstatt</h1>
@@ -90,78 +50,26 @@
 
     </header>
 
-    <main>
+    <main class="dw-main">
 
-        <h2 data-i18n="today">
-            Was machen wir heute?
+        <h2 class="dw-section-title"
+            data-i18n="today">
+            Was entdecken wir heute?
         </h2>
 
-        <div class="aufgaben-container">
-
-            <a class="aufgaben-karte"
-               href="aufgaben/zahlendetektiv.html">
-
-                <span class="symbol">🔎</span>
-
-                <h2 data-i18n="numberDetective">
-                    Zahlendetektiv
-                </h2>
-
-                <p data-i18n="numberDetectiveDescription">
-                    Finde die geheime Zahl!
-                </p>
-
-                <span data-i18n="grade">
-                    Klasse 3–4
-                </span>
-
-            </a>
-
-            <div class="aufgaben-karte inaktiv">
-
-                <span class="symbol">🔐</span>
-
-                <h2 data-i18n="codeBreaker">
-                    Code-Knacker
-                </h2>
-
-                <p data-i18n="codeBreakerDescription">
-                    Entschlüssle geheime Codes!
-                </p>
-
-                <span data-i18n="comingSoon">
-                    Demnächst
-                </span>
-
-            </div>
-
-            <div class="aufgaben-karte inaktiv">
-
-                <span class="symbol">🧩</span>
-
-                <h2 data-i18n="logicPuzzles">
-                    Logikrätsel
-                </h2>
-
-                <p data-i18n="logicPuzzlesDescription">
-                    Knobeln und kombinieren.
-                </p>
-
-                <span data-i18n="comingSoon">
-                    Demnächst
-                </span>
-
-            </div>
-
+        <div class="dw-grid"
+             id="category-grid">
         </div>
 
     </main>
 
-    <footer data-i18n="footer">
+    <footer class="dw-footer"
+            data-i18n="footer">
         DenkWerkstatt – Mathematik und Informatik
     </footer>
 
     <script src="js/translations.js"></script>
+    <script src="js/categories.js"></script>
     <script src="js/language.js"></script>
 
 </body>

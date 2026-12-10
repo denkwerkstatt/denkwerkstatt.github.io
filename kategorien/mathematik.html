@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DenkWerkstatt</title>
+
+    <link rel="stylesheet" href="../css/categories.css">
+</head>
+
+<body class="dw-page">
+
+    <header class="dw-header dw-category-header">
+
+        <div class="language-switcher">
+
+            <button type="button"
+                    data-language="de"
+                    aria-label="Deutsch"
+                    aria-pressed="true"
+                    class="active">
+                DE
+            </button>
+
+            <button type="button"
+                    data-language="en"
+                    aria-label="English"
+                    aria-pressed="false">
+                EN
+            </button>
+
+            <button type="button"
+                    data-language="uk"
+                    aria-label="Українська"
+                    aria-pressed="false">
+                UA
+            </button>
+
+        </div>
+
+        <div class="dw-category-icon"
+             id="category-icon">
+        </div>
+
+        <h1 id="category-title">
+            DenkWerkstatt
+        </h1>
+
+        <p id="category-description"></p>
+
+    </header>
+
+    <main class="dw-main">
+
+        <a class="dw-back" href="../index.html">
+            ← <span data-i18n="back">
+                Zur Startseite
+            </span>
+        </a>
+
+        <div class="dw-grid"
+             id="game-grid">
+        </div>
+
+    </main>
+
+    <footer class="dw-footer"
+            data-i18n="footer">
+        DenkWerkstatt – Mathematik und Informatik
+    </footer>
+
+    <script src="../js/translations.js"></script>
+    <script src="../js/categories.js"></script>
+    <script src="../js/language.js"></script>
+
+</body>
+</html>

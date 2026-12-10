@@ -2,11 +2,28 @@
 const translations = {
     de: {
         slogan: "Entdecken. Denken. Lernen.",
-        today: "Was machen wir heute?",
+        today: "Was entdecken wir heute?",
+
+        logic: "Logik & Rätsel",
+        logicDescription: "Knobeln, kombinieren und Probleme lösen.",
+
+        mathematics: "Mathematik",
+        mathematicsDescription: "Zahlen, Rechnen und mathematische Spiele.",
+
+        computerScience: "Informatik",
+        computerScienceDescription: "Programmieren und algorithmisch denken.",
+
+        brainBreaks: "Brain Breaks",
+        brainBreaksDescription: "Konzentration, Bewegung und Reaktion.",
+
+        creative: "Kreativwerkstatt",
+        creativeDescription: "Zeichnen, gestalten und experimentieren.",
+
+        science: "Forschen & Entdecken",
+        scienceDescription: "Experimentieren und Zusammenhänge verstehen.",
 
         numberDetective: "Zahlendetektiv",
         numberDetectiveDescription: "Finde die geheime Zahl!",
-        grade: "Klasse 3–4",
 
         codeBreaker: "Code-Knacker",
         codeBreakerDescription: "Entschlüssle geheime Codes!",
@@ -14,17 +31,39 @@ const translations = {
         logicPuzzles: "Logikrätsel",
         logicPuzzlesDescription: "Knobeln und kombinieren.",
 
+        grade: "Klasse 3–4",
         comingSoon: "Demnächst",
+        play: "Jetzt spielen",
+        explore: "Entdecken",
+        back: "Zur Startseite",
+        empty: "Hier entstehen bald neue Aufgaben und Spiele!",
         footer: "DenkWerkstatt – Mathematik und Informatik"
     },
 
     en: {
         slogan: "Discover. Think. Learn.",
-        today: "What shall we do today?",
+        today: "What shall we discover today?",
+
+        logic: "Logic & Puzzles",
+        logicDescription: "Solve puzzles and think logically.",
+
+        mathematics: "Mathematics",
+        mathematicsDescription: "Numbers, calculations and mathematical games.",
+
+        computerScience: "Computer Science",
+        computerScienceDescription: "Learn programming and algorithmic thinking.",
+
+        brainBreaks: "Brain Breaks",
+        brainBreaksDescription: "Focus, movement and reaction games.",
+
+        creative: "Creative Workshop",
+        creativeDescription: "Draw, create and experiment.",
+
+        science: "Explore & Discover",
+        scienceDescription: "Experiment and discover how things work.",
 
         numberDetective: "Number Detective",
         numberDetectiveDescription: "Find the secret number!",
-        grade: "Grades 3–4",
 
         codeBreaker: "Code Breaker",
         codeBreakerDescription: "Crack secret codes!",
@@ -32,17 +71,39 @@ const translations = {
         logicPuzzles: "Logic Puzzles",
         logicPuzzlesDescription: "Solve puzzles and think logically.",
 
+        grade: "Grades 3–4",
         comingSoon: "Coming soon",
+        play: "Play now",
+        explore: "Explore",
+        back: "Back to home",
+        empty: "New activities and games are coming soon!",
         footer: "DenkWerkstatt – Mathematics and Computer Science"
     },
 
     uk: {
         slogan: "Відкривай. Думай. Навчайся.",
-        today: "Що робитимемо сьогодні?",
+        today: "Що відкриємо сьогодні?",
+
+        logic: "Логіка та головоломки",
+        logicDescription: "Розв’язуй головоломки та мисли логічно.",
+
+        mathematics: "Математика",
+        mathematicsDescription: "Числа, обчислення та математичні ігри.",
+
+        computerScience: "Інформатика",
+        computerScienceDescription: "Програмуй та розвивай алгоритмічне мислення.",
+
+        brainBreaks: "Активні паузи",
+        brainBreaksDescription: "Увага, рух та швидкість реакції.",
+
+        creative: "Творча майстерня",
+        creativeDescription: "Малюй, твори та експериментуй.",
+
+        science: "Дослідження та відкриття",
+        scienceDescription: "Експериментуй та пізнавай світ.",
 
         numberDetective: "Числовий детектив",
         numberDetectiveDescription: "Знайди загадане число!",
-        grade: "3–4 класи",
 
         codeBreaker: "Зламай код",
         codeBreakerDescription: "Розшифровуй секретні коди!",
@@ -50,7 +111,12 @@ const translations = {
         logicPuzzles: "Логічні задачі",
         logicPuzzlesDescription: "Розв’язуй головоломки та мисли логічно.",
 
+        grade: "3–4 класи",
         comingSoon: "Незабаром",
+        play: "Грати",
+        explore: "Відкрити",
+        back: "На головну",
+        empty: "Незабаром тут з’являться нові завдання та ігри!",
         footer: "DenkWerkstatt – Математика та інформатика"
     }
 };
