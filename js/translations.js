@@ -34,5 +34,23 @@ const translations = {
 
         comingSoon: "Coming soon",
         footer: "DenkWerkstatt – Mathematics and Computer Science"
+    },
+
+    uk: {
+        slogan: "Відкривай. Думай. Навчайся.",
+        today: "Що робитимемо сьогодні?",
+
+        numberDetective: "Числовий детектив",
+        numberDetectiveDescription: "Знайди загадане число!",
+        grade: "3–4 класи",
+
+        codeBreaker: "Зламай код",
+        codeBreakerDescription: "Розшифровуй секретні коди!",
+
+        logicPuzzles: "Логічні задачі",
+        logicPuzzlesDescription: "Розв’язуй головоломки та мисли логічно.",
+
+        comingSoon: "Незабаром",
+        footer: "DenkWerkstatt – Математика та інформатика"
     }
 };
