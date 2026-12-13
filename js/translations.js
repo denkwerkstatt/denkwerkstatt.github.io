@@ -25,6 +25,9 @@ const translations = {
         numberDetective: "Zahlendetektiv",
         numberDetectiveDescription: "Finde die geheime Zahl!",
 
+        matchsticks: "Streichholzrätsel",
+        matchsticksDescription: "Verschiebe Streichhölzer und löse mathematische Rätsel!",
+
         codeBreaker: "Code-Knacker",
         codeBreakerDescription: "Entschlüssle geheime Codes!",
 
@@ -65,6 +68,9 @@ const translations = {
         numberDetective: "Number Detective",
         numberDetectiveDescription: "Find the secret number!",
 
+        matchsticks: "Matchstick Puzzles",
+        matchsticksDescription: "Move matchsticks and solve mathematical puzzles!",
+
         codeBreaker: "Code Breaker",
         codeBreakerDescription: "Crack secret codes!",
 
@@ -104,6 +110,9 @@ const translations = {
 
         numberDetective: "Числовий детектив",
         numberDetectiveDescription: "Знайди загадане число!",
+
+        matchsticks: "Головоломки із сірниками",
+        matchsticksDescription: "Переміщуй сірники та розв’язуй математичні головоломки!",
 
         codeBreaker: "Зламай код",
         codeBreakerDescription: "Розшифровуй секретні коди!",

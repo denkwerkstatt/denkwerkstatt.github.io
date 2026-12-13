@@ -3,74 +3,142 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>DenkWerkstatt</title>
+    <title>Streichholzrätsel – DenkWerkstatt</title>
 
-    <link rel="stylesheet" href="css/categories.css">
+    <link rel="stylesheet"
+          href="../css/categories.css">
+
+    <link rel="stylesheet"
+          href="../css/streichholzraetsel.css">
 </head>
 
 <body class="dw-page">
 
-    <header class="dw-header">
+    <header class="dw-header match-header">
 
         <div class="language-switcher">
-
-            <button type="button"
-                    data-language="de"
-                    aria-label="Deutsch"
-                    aria-pressed="true"
-                    class="active">
-                DE
-            </button>
-
-            <button type="button"
-                    data-language="en"
-                    aria-label="English"
-                    aria-pressed="false">
-                EN
-            </button>
-
-            <button type="button"
-                    data-language="uk"
-                    aria-label="Українська"
-                    aria-pressed="false">
-                UA
-            </button>
-
+            <button data-language="de">DE</button>
+            <button data-language="en">EN</button>
+            <button data-language="uk">UA</button>
         </div>
 
-        <h1>DenkWerkstatt</h1>
-
-        <p data-i18n="slogan">
-            Entdecken. Denken. Lernen.
+        <h1 data-text="title">Streichholzrätsel</h1>
+        <p data-text="subtitle">
+            Verschiebe die Streichhölzer!
         </p>
 
     </header>
 
-    <main class="dw-main">
+    <main class="match-main">
 
-        <h2 class="dw-section-title"
-            data-i18n="today">
-            Was entdecken wir heute?
-        </h2>
+        <a class="dw-back"
+           href="../kategorien/logik.html"
+           data-text="back">
+            ← Logik & Rätsel
+        </a>
 
-        <div class="dw-grid"
-             id="category-grid">
-        </div>
+        <section class="match-game" id="game">
+
+            <div class="match-toolbar">
+
+                <div class="difficulty">
+                    <label for="difficulty"
+                           data-text="difficulty">
+                        Schwierigkeit
+                    </label>
+
+                    <select id="difficulty">
+                        <option value="easy"
+                                data-text="easy">
+                            Leicht
+                        </option>
+
+                        <option value="medium"
+                                data-text="medium">
+                            Mittel
+                        </option>
+
+                        <option value="hard"
+                                data-text="hard">
+                            Schwer
+                        </option>
+                    </select>
+                </div>
+
+                <button id="fullscreen"
+                        class="secondary-button"
+                        data-text="fullscreen">
+                    ⛶ Vollbild
+                </button>
+
+            </div>
+
+            <h2 id="instruction"></h2>
+
+            <div class="match-board">
+
+                <svg id="board"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-label="Streichholzrätsel">
+                </svg>
+
+            </div>
+
+            <div class="match-counter"
+                 id="counter">
+            </div>
+
+            <div id="feedback"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <div class="match-controls">
+
+                <button id="new-game"
+                        class="primary-button"
+                        data-text="newGame">
+                    Neue Aufgabe
+                </button>
+
+                <button id="undo"
+                        class="secondary-button"
+                        data-text="undo">
+                    Rückgängig
+                </button>
+
+                <button id="reset"
+                        class="secondary-button"
+                        data-text="reset">
+                    Zurücksetzen
+                </button>
+
+                <button id="hint"
+                        class="hint-button"
+                        data-text="hint">
+                    Hinweis
+                </button>
+
+                <button id="solution"
+                        class="solution-button"
+                        data-text="solution">
+                    Lösung anzeigen
+                </button>
+
+            </div>
+
+        </section>
 
     </main>
 
-    <footer class="dw-footer"
-            data-i18n="footer">
-        DenkWerkstatt – Mathematik und Informatik
+    <footer class="dw-footer">
+        DenkWerkstatt
     </footer>
 
-    <script src="js/translations.js"></script>
-    <script src="js/categories.js"></script>
-    <script src="js/language.js"></script>
+    <script src="../js/streichholzraetsel.js"></script>
 
 </body>
 </html>

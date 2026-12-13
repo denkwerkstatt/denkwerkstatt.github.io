@@ -14,6 +14,12 @@ const categories = [
                 url: "../aufgaben/zahlendetektiv.html"
             },
             {
+                icon: "🔥",
+                title: "matchsticks",
+                description: "matchsticksDescription",
+                url: "../aufgaben/streichholzraetsel.html"
+            },
+            {
                 icon: "🔐",
                 title: "codeBreaker",
                 description: "codeBreakerDescription",
