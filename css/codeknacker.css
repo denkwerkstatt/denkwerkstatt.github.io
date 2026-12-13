@@ -1,0 +1,724 @@
+
+/* ========================================
+   CODE-KNACKER – DENKWERKSTATT
+   ======================================== */
+
+.code-header {
+    background: linear-gradient(
+        135deg,
+        #234876,
+        #6366f1
+    );
+}
+
+.code-main {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px 20px 40px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+.code-game {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+/* ========================================
+   EINSTELLUNGEN
+   ======================================== */
+
+.code-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.code-setting {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.code-setting label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.code-setting select {
+    min-height: 46px;
+    padding: 10px 16px;
+    border: 2px solid #dce3ed;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #243247;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.code-setting select:focus {
+    outline: none;
+    border-color: #6366f1;
+}
+
+/* ========================================
+   GEHEIMER CODE
+   ======================================== */
+
+.secret-panel {
+    background: linear-gradient(
+        135deg,
+        #1e293b,
+        #334155
+    );
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 22px 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.secret-panel h2 {
+    margin: 0 0 18px;
+    font-size: 22px;
+}
+
+.secret-code {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.secret-digit {
+    width: 65px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #475569;
+    border: 2px solid #64748b;
+    border-radius: 12px;
+    font-size: 38px;
+    font-weight: 700;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.secret-digit.revealed {
+    background: #2563eb;
+    border-color: #60a5fa;
+}
+
+.secret-digit.solved {
+    background: #15803d;
+    border-color: #4ade80;
+}
+
+#rules {
+    margin: 18px 0 0;
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   SPIELBEREICH
+   ======================================== */
+
+.code-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 22px;
+}
+
+.history-panel,
+.input-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.history-panel h2,
+.input-panel h2 {
+    font-size: 21px;
+    color: #243247;
+    margin: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+#attempt-counter {
+    background: #e0e7ff;
+    color: #4338ca;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   ERGEBNISLEGENDE
+   ======================================== */
+
+.code-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.result-dot {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.result-dot.exact {
+    background: #16a34a;
+}
+
+.result-dot.misplaced {
+    background: #eab308;
+}
+
+.result-dot.absent {
+    background: #94a3b8;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   BISHERIGE VERSUCHE
+   ======================================== */
+
+.attempt-history {
+    min-height: 280px;
+    max-height: 430px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 55px 15px;
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.attempt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+}
+
+.attempt-row.success {
+    background: #f0fdf4;
+    border-color: #86efac;
+}
+
+.attempt-number {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 24px;
+}
+
+.attempt-digits {
+    display: flex;
+    gap: 5px;
+    flex: 1;
+}
+
+.attempt-digit {
+    width: clamp(24px, 3vw, 36px);
+    height: 38px;
+    background: #f1f5f9;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #243247;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.attempt-results {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.result-item.exact {
+    color: #15803d;
+}
+
+.result-item.misplaced {
+    color: #a16207;
+}
+
+.result-item.absent {
+    color: #64748b;
+}
+
+/* ========================================
+   AKTUELLE KOMBINATION
+   ======================================== */
+
+.input-panel h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.current-code {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.current-digit {
+    width: 62px;
+    height: 70px;
+    background: #ffffff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    color: #94a3b8;
+    font-size: 34px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    padding: 0;
+    touch-action: manipulation;
+}
+
+.current-digit.filled {
+    background: #eff6ff;
+    border: 2px solid #60a5fa;
+    color: #1d4ed8;
+}
+
+.current-digit.next {
+    border-color: #6366f1;
+    background: #eef2ff;
+}
+
+/* ========================================
+   TASTATURMODUS
+   ======================================== */
+
+.keyboard-mode {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    background: #e2e8f0;
+    border-radius: 11px;
+    padding: 5px;
+    margin-bottom: 15px;
+}
+
+.mode-button {
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    padding: 12px 8px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.mode-button.active {
+    background: #ffffff;
+    color: #4338ca;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+#exclude-mode.active {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+/* ========================================
+   ZIFFERNTASTATUR
+   ======================================== */
+
+.number-keyboard {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.number-key {
+    min-width: 0;
+    min-height: 65px;
+    background: #ffffff;
+    border: 2px solid #dce3ed;
+    border-radius: 12px;
+    color: #243247;
+    font-size: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition:
+        background 0.15s,
+        border-color 0.15s,
+        transform 0.1s;
+}
+
+.number-key:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: #818cf8;
+}
+
+.number-key:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+.number-key.used {
+    background: #dbeafe;
+    border-color: #93c5fd;
+    color: #2563eb;
+}
+
+.number-key.excluded {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+    color: #94a3b8;
+    text-decoration: line-through;
+    text-decoration-thickness: 3px;
+}
+
+.number-key:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.code-button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 46px;
+    touch-action: manipulation;
+    transition: filter 0.15s;
+}
+
+.code-button:hover:not(:disabled) {
+    filter: brightness(0.94);
+}
+
+.code-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.code-button.primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.code-button.secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.code-button.solution {
+    background: #64748b;
+    color: #ffffff;
+}
+
+.input-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.check-button {
+    width: 100%;
+    min-height: 55px;
+    font-size: 19px;
+}
+
+.game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* ========================================
+   RÜCKMELDUNGEN
+   ======================================== */
+
+.code-feedback {
+    min-height: 48px;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.code-feedback.success {
+    color: #15803d;
+    font-size: 20px;
+}
+
+.code-feedback.error {
+    color: #dc2626;
+}
+
+.code-feedback.info {
+    color: #2563eb;
+}
+
+/* ========================================
+   TASTATURFOKUS
+   ======================================== */
+
+.code-game button:focus-visible,
+.code-game select:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   VOLLBILDMODUS
+   ======================================== */
+
+.code-game:fullscreen {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    padding: 25px 35px;
+    overflow-y: auto;
+    background: #ffffff;
+}
+
+.code-game:fullscreen .code-layout {
+    grid-template-columns: 1fr 1fr;
+}
+
+.code-game:fullscreen .attempt-history {
+    max-height: 48vh;
+}
+
+.code-game:fullscreen .number-key {
+    min-height: 75px;
+    font-size: 36px;
+}
+
+/* ========================================
+   TABLETS
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    .code-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .input-panel {
+        order: -1;
+    }
+
+    .attempt-history {
+        min-height: 150px;
+        max-height: 350px;
+    }
+
+    .code-game:fullscreen .code-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   SMARTPHONES
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .code-main {
+        padding: 15px 10px 25px;
+    }
+
+    .code-game {
+        padding: 12px;
+    }
+
+    .code-toolbar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .code-setting {
+        min-width: 0;
+    }
+
+    .code-setting select {
+        width: 100%;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #fullscreen {
+        grid-column: 1 / -1;
+    }
+
+    .secret-panel {
+        padding: 18px 10px;
+    }
+
+    .secret-code {
+        gap: 7px;
+    }
+
+    .secret-digit {
+        width: clamp(34px, 12vw, 55px);
+        height: 60px;
+        font-size: 30px;
+    }
+
+    .history-panel,
+    .input-panel {
+        padding: 12px;
+    }
+
+    .current-code {
+        gap: 6px;
+    }
+
+    .current-digit {
+        width: clamp(34px, 12vw, 55px);
+        height: 60px;
+        font-size: 28px;
+    }
+
+    .number-keyboard {
+        gap: 6px;
+    }
+
+    .number-key {
+        min-height: 54px;
+        font-size: 25px;
+    }
+
+    .mode-button {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    .code-button {
+        font-size: 14px;
+        padding: 12px 10px;
+    }
+
+    .attempt-row {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .attempt-digits {
+        gap: 4px;
+    }
+
+    .attempt-digit {
+        font-size: 17px;
+        height: 32px;
+    }
+
+    .attempt-results {
+        gap: 6px;
+    }
+
+    .result-item {
+        font-size: 14px;
+    }
+
+    .game-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #new-game {
+        grid-column: 1 / -1;
+    }
+
+    .code-game:fullscreen {
+        padding: 12px;
+    }
+}

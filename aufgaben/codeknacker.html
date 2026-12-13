@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Code-Knacker – DenkWerkstatt</title>
+
+    <link rel="stylesheet" href="../css/categories.css">
+    <link rel="stylesheet" href="../css/codeknacker.css">
+</head>
+
+<body class="dw-page">
+
+    <header class="dw-header code-header">
+
+        <div class="language-switcher">
+
+            <button type="button"
+                    data-language="de"
+                    aria-label="Deutsch">
+                DE
+            </button>
+
+            <button type="button"
+                    data-language="en"
+                    aria-label="English">
+                EN
+            </button>
+
+            <button type="button"
+                    data-language="uk"
+                    aria-label="Українська">
+                UA
+            </button>
+
+        </div>
+
+        <h1>🔐 Code-Knacker</h1>
+
+        <p data-text="subtitle">
+            Knacke den geheimen Code!
+        </p>
+
+    </header>
+
+    <main class="code-main">
+
+        <a class="dw-back"
+           href="../kategorien/logik.html"
+           data-text="back">
+            ← Logik & Rätsel
+        </a>
+
+        <section id="game" class="code-game">
+
+            <!-- Einstellungen -->
+
+            <div class="code-toolbar">
+
+                <div class="code-setting">
+
+                    <label for="difficulty"
+                           data-text="difficulty">
+                        Schwierigkeit
+                    </label>
+
+                    <select id="difficulty">
+
+                        <option value="3"
+                                data-text="easy">
+                            Leicht – 3 Ziffern
+                        </option>
+
+                        <option value="4"
+                                data-text="medium">
+                            Mittel – 4 Ziffern
+                        </option>
+
+                        <option value="5"
+                                data-text="hard">
+                            Schwer – 5 Ziffern
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="code-setting">
+
+                    <label for="mode"
+                           data-text="mode">
+                        Spielmodus
+                    </label>
+
+                    <select id="mode">
+
+                        <option value="classic"
+                                data-text="classic">
+                            Klassisch
+                        </option>
+
+                        <option value="extended"
+                                data-text="extended">
+                            Erweitert
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button id="fullscreen"
+                        class="code-button secondary"
+                        data-text="fullscreen">
+                    ⛶ Vollbild
+                </button>
+
+            </div>
+
+            <!-- Geheimer Code -->
+
+            <section class="secret-panel">
+
+                <h2 data-text="secretCode">
+                    Geheimer Code
+                </h2>
+
+                <div id="secret-code"
+                     class="secret-code">
+                </div>
+
+                <p id="rules"></p>
+
+            </section>
+
+            <!-- Spielbereich -->
+
+            <div class="code-layout">
+
+                <!-- Linke Seite: bisherige Versuche -->
+
+                <section class="history-panel">
+
+                    <div class="panel-heading">
+
+                        <h2 data-text="history">
+                            Bisherige Versuche
+                        </h2>
+
+                        <span id="attempt-counter">
+                            0
+                        </span>
+
+                    </div>
+
+                    <div id="legend"
+                         class="code-legend">
+
+                        <div class="legend-item">
+
+                            <span class="result-dot exact">
+                            </span>
+
+                            <span data-text="exact">
+                                Richtige Position
+                            </span>
+
+                        </div>
+
+                        <div class="legend-item"
+                             id="misplaced-legend">
+
+                            <span class="result-dot misplaced">
+                            </span>
+
+                            <span data-text="misplaced">
+                                Falsche Position
+                            </span>
+
+                        </div>
+
+                        <div class="legend-item"
+                             id="absent-legend">
+
+                            <span class="result-dot absent">
+                            </span>
+
+                            <span data-text="absent">
+                                Nicht im Code
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div id="attempt-history"
+                         class="attempt-history"
+                         aria-live="polite">
+                    </div>
+
+                </section>
+
+                <!-- Rechte Seite: Eingabe -->
+
+                <section class="input-panel">
+
+                    <h2 data-text="yourCode">
+                        Deine Kombination
+                    </h2>
+
+                    <div id="current-code"
+                         class="current-code">
+                    </div>
+
+                    <div class="keyboard-mode">
+
+                        <button id="enter-mode"
+                                class="mode-button active"
+                                data-text="enterDigits">
+                            Ziffern eingeben
+                        </button>
+
+                        <button id="exclude-mode"
+                                class="mode-button"
+                                data-text="excludeDigits">
+                            Ziffern ausschließen
+                        </button>
+
+                    </div>
+
+                    <!-- Zifferntastatur 0–9 -->
+
+                    <div id="number-keyboard"
+                         class="number-keyboard">
+                    </div>
+
+                    <div class="input-controls">
+
+                        <button id="delete-digit"
+                                class="code-button secondary"
+                                data-text="delete">
+                            ⌫ Löschen
+                        </button>
+
+                        <button id="clear-code"
+                                class="code-button secondary"
+                                data-text="clear">
+                            Eingabe leeren
+                        </button>
+
+                    </div>
+
+                    <button id="check-code"
+                            class="code-button primary check-button"
+                            data-text="check">
+                        Code überprüfen
+                    </button>
+
+                    <div id="feedback"
+                         class="code-feedback"
+                         role="status"
+                         aria-live="polite">
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Weitere Funktionen -->
+
+            <div class="game-controls">
+
+                <button id="new-game"
+                        class="code-button primary"
+                        data-text="newGame">
+                    Neue Aufgabe
+                </button>
+
+                <button id="reset-excluded"
+                        class="code-button secondary"
+                        data-text="resetExcluded">
+                    Ziffern zurücksetzen
+                </button>
+
+                <button id="show-solution"
+                        class="code-button solution"
+                        data-text="solution">
+                    Lösung anzeigen
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dw-footer">
+        DenkWerkstatt
+    </footer>
+
+    <script src="../js/codeknacker.js"></script>
+
+</body>
+</html>
