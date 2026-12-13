@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Streichholzrätsel – DenkWerkstatt</title>
+
+    <link rel="stylesheet"
+          href="../css/categories.css">
+
+    <link rel="stylesheet"
+          href="../css/streichholzraetsel.css">
+</head>
+
+<body class="dw-page">
+
+    <header class="dw-header match-header">
+
+        <div class="language-switcher">
+            <button data-language="de">DE</button>
+            <button data-language="en">EN</button>
+            <button data-language="uk">UA</button>
+        </div>
+
+        <h1 data-text="title">Streichholzrätsel</h1>
+
+        <p data-text="subtitle">
+            Verschiebe die Streichhölzer!
+        </p>
+
+    </header>
+
+    <main class="match-main">
+
+        <a class="dw-back"
+           href="../kategorien/logik.html"
+           data-text="back">
+            ← Logik & Rätsel
+        </a>
+
+        <section class="match-game" id="game">
+
+            <div class="match-toolbar">
+
+                <div class="difficulty">
+
+                    <label for="difficulty"
+                           data-text="difficulty">
+                        Schwierigkeit
+                    </label>
+
+                    <select id="difficulty">
+
+                        <option value="easy"
+                                data-text="easy">
+                            Leicht
+                        </option>
+
+                        <option value="medium"
+                                data-text="medium">
+                            Mittel
+                        </option>
+
+                        <option value="hard"
+                                data-text="hard">
+                            Schwer
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button id="fullscreen"
+                        class="secondary-button"
+                        data-text="fullscreen">
+                    ⛶ Vollbild
+                </button>
+
+            </div>
+
+            <h2 id="instruction"></h2>
+
+            <div class="match-board">
+
+                <svg id="board"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-label="Streichholzrätsel">
+                </svg>
+
+            </div>
+
+            <div class="match-counter"
+                 id="counter">
+            </div>
+
+            <div id="feedback"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <div class="match-controls">
+
+                <button id="new-game"
+                        class="primary-button"
+                        data-text="newGame">
+                    Neue Aufgabe
+                </button>
+
+                <button id="undo"
+                        class="secondary-button"
+                        data-text="undo">
+                    Rückgängig
+                </button>
+
+                <button id="reset"
+                        class="secondary-button"
+                        data-text="reset">
+                    Zurücksetzen
+                </button>
+
+                <button id="hint"
+                        class="hint-button"
+                        data-text="hint">
+                    Hinweis
+                </button>
+
+                <button id="solution"
+                        class="solution-button"
+                        data-text="solution">
+                    Lösung anzeigen
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dw-footer">
+        DenkWerkstatt
+    </footer>
+
+    <script src="../js/streichholzraetsel.js"></script>
+
+</body>
+</html>
