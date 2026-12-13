@@ -34,6 +34,9 @@ const translations = {
         logicPuzzles: "Logikrätsel",
         logicPuzzlesDescription: "Knobeln und kombinieren.",
 
+        patternBreaker: "Muster-Knacker",
+        patternBreakerDescription: "Entdecke Muster, erkenne Regeln und setze Folgen fort!",
+
         grade: "Klasse 3–4",
         comingSoon: "Demnächst",
         play: "Jetzt spielen",
@@ -73,6 +76,9 @@ const translations = {
 
         codeBreaker: "Code Breaker",
         codeBreakerDescription: "Crack secret codes!",
+
+        patternBreaker: "Pattern Breaker",
+        patternBreakerDescription: "Discover patterns, recognise rules and continue sequences!",
 
         logicPuzzles: "Logic Puzzles",
         logicPuzzlesDescription: "Solve puzzles and think logically.",
@@ -116,6 +122,9 @@ const translations = {
 
         codeBreaker: "Зламай код",
         codeBreakerDescription: "Розшифровуй секретні коди!",
+
+        patternBreaker: "Майстер закономірностей",
+        patternBreakerDescription: "Знаходь закономірності, відкривай правила та продовжуй послідовності!",
 
         logicPuzzles: "Логічні задачі",
         logicPuzzlesDescription: "Розв’язуй головоломки та мисли логічно.",

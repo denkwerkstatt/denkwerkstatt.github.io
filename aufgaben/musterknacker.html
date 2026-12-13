@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Muster-Knacker – DenkWerkstatt</title>
+
+    <link rel="stylesheet" href="../css/categories.css">
+    <link rel="stylesheet" href="../css/musterknacker.css">
+
+</head>
+
+<body class="dw-page">
+
+    <header class="dw-header pattern-header">
+
+        <div class="language-switcher">
+
+            <button type="button"
+                    data-language="de"
+                    aria-label="Deutsch">
+                DE
+            </button>
+
+            <button type="button"
+                    data-language="en"
+                    aria-label="English">
+                EN
+            </button>
+
+            <button type="button"
+                    data-language="uk"
+                    aria-label="Українська">
+                UA
+            </button>
+
+        </div>
+
+        <h1>🧩 Muster-Knacker</h1>
+
+        <p data-text="subtitle">
+            Entdecke Muster und erkenne Regeln!
+        </p>
+
+    </header>
+
+    <main class="pattern-main">
+
+        <a class="dw-back"
+           href="../kategorien/logik.html"
+           data-text="back">
+            ← Logik & Rätsel
+        </a>
+
+        <section id="game" class="pattern-game">
+
+            <!-- Einstellungen -->
+
+            <div class="pattern-toolbar">
+
+                <div class="pattern-setting">
+
+                    <label for="difficulty"
+                           data-text="difficulty">
+                        Schwierigkeit
+                    </label>
+
+                    <select id="difficulty">
+
+                        <option value="easy"
+                                data-text="easy">
+                            🟢 Leicht
+                        </option>
+
+                        <option value="medium"
+                                data-text="medium">
+                            🟡 Mittel
+                        </option>
+
+                        <option value="hard"
+                                data-text="hard">
+                            🟠 Schwer
+                        </option>
+
+                        <option value="expert"
+                                data-text="expert">
+                            🔴 Experte
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="pattern-setting">
+
+                    <label for="task-type"
+                           data-text="taskType">
+                        Aufgabentyp
+                    </label>
+
+                    <select id="task-type">
+
+                        <option value="mixed"
+                                data-text="mixed">
+                            Gemischt
+                        </option>
+
+                        <option value="next"
+                                data-text="continuePattern">
+                            Muster fortsetzen
+                        </option>
+
+                        <option value="missing"
+                                data-text="findMissing">
+                            Lücke finden
+                        </option>
+
+                        <option value="error"
+                                data-text="findError">
+                            Fehler finden
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="pattern-setting">
+
+                    <label for="pattern-type"
+                           data-text="patternType">
+                        Musterart
+                    </label>
+
+                    <select id="pattern-type">
+
+                        <option value="mixed"
+                                data-text="mixed">
+                            Gemischt
+                        </option>
+
+                        <option value="numbers"
+                                data-text="numbers">
+                            Zahlen
+                        </option>
+
+                        <option value="shapes"
+                                data-text="shapes">
+                            Farben und Figuren
+                        </option>
+
+                        <option value="letters"
+                                data-text="letters">
+                            Buchstaben
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button id="fullscreen"
+                        class="pattern-button secondary"
+                        data-text="fullscreen">
+                    ⛶ Vollbild
+                </button>
+
+            </div>
+
+            <!-- Statistik -->
+
+            <div class="pattern-statistics">
+
+                <div class="stat-item">
+
+                    <span class="stat-icon">🎯</span>
+
+                    <div>
+
+                        <span class="stat-label"
+                              data-text="solved">
+                            Gelöst
+                        </span>
+
+                        <strong id="solved-count">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-item">
+
+                    <span class="stat-icon">🔥</span>
+
+                    <div>
+
+                        <span class="stat-label"
+                              data-text="streak">
+                            Serie
+                        </span>
+
+                        <strong id="streak-count">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-item">
+
+                    <span class="stat-icon">🏆</span>
+
+                    <div>
+
+                        <span class="stat-label"
+                              data-text="bestStreak">
+                            Beste Serie
+                        </span>
+
+                        <strong id="best-streak">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Aufgabe -->
+
+            <section class="pattern-board">
+
+                <div id="task-label"
+                     class="task-label">
+                </div>
+
+                <h2 id="instruction">
+                    Setze das Muster fort!
+                </h2>
+
+                <div id="pattern-sequence"
+                     class="pattern-sequence"
+                     aria-live="polite">
+                </div>
+
+                <p id="task-description"
+                   class="task-description">
+                </p>
+
+            </section>
+
+            <!-- Antwortmöglichkeiten -->
+
+            <section id="answer-panel"
+                     class="answer-panel">
+
+                <h2 id="answer-instruction"
+                    data-text="chooseAnswer">
+                    Wähle die richtige Antwort.
+                </h2>
+
+                <div id="answer-options"
+                     class="answer-options">
+                </div>
+
+            </section>
+
+            <!-- Rückmeldung -->
+
+            <div id="feedback"
+                 class="pattern-feedback"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <!-- Hinweis -->
+
+            <section id="hint-panel"
+                     class="hint-panel"
+                     hidden>
+
+                <h3 data-text="hintTitle">
+                    💡 Hinweis
+                </h3>
+
+                <p id="hint-text"></p>
+
+            </section>
+
+            <!-- Erklärung -->
+
+            <section id="explanation-panel"
+                     class="explanation-panel"
+                     hidden>
+
+                <h3 data-text="explanationTitle">
+                    🧠 So funktioniert das Muster
+                </h3>
+
+                <p id="explanation-text"></p>
+
+                <div id="explanation-visual"
+                     class="explanation-visual">
+                </div>
+
+            </section>
+
+            <!-- Spielsteuerung -->
+
+            <div class="pattern-controls">
+
+                <button id="new-task"
+                        class="pattern-button primary"
+                        data-text="newTask">
+                    Neue Aufgabe
+                </button>
+
+                <button id="hint"
+                        class="pattern-button hint"
+                        data-text="hint">
+                    💡 Hinweis
+                </button>
+
+                <button id="show-solution"
+                        class="pattern-button secondary"
+                        data-text="solution">
+                    Lösung anzeigen
+                </button>
+
+                <button id="reset-statistics"
+                        class="pattern-button secondary"
+                        data-text="resetStatistics">
+                    Statistik zurücksetzen
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dw-footer">
+        DenkWerkstatt
+    </footer>
+
+    <script src="../js/musterknacker.js"></script>
+
+</body>
+</html>

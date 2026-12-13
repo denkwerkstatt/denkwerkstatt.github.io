@@ -1,0 +1,856 @@
+
+/* ========================================
+   MUSTER-KNACKER – DENKWERKSTATT
+   ======================================== */
+
+.pattern-header {
+    background: linear-gradient(
+        135deg,
+        #234876,
+        #6366f1
+    );
+}
+
+.pattern-main {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px 20px 40px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+.pattern-game {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.pattern-game *,
+.pattern-game *::before,
+.pattern-game *::after {
+    box-sizing: border-box;
+}
+
+.pattern-game [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   EINSTELLUNGEN
+   ======================================== */
+
+.pattern-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.pattern-setting {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 160px;
+    gap: 8px;
+}
+
+.pattern-setting label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.pattern-setting select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 2px solid #dce3ed;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #243247;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.pattern-setting select:focus {
+    outline: none;
+    border-color: #6366f1;
+}
+
+/* ========================================
+   STATISTIK
+   ======================================== */
+
+.pattern-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.stat-icon {
+    font-size: 32px;
+}
+
+.stat-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-item strong {
+    color: #243247;
+    font-size: 28px;
+    line-height: 1;
+}
+
+/* ========================================
+   AUFGABENFELD
+   ======================================== */
+
+.pattern-board {
+    background: linear-gradient(
+        135deg,
+        #1e293b,
+        #334155
+    );
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 30px 20px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.task-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.pattern-board h2 {
+    margin: 0 0 25px;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.4;
+}
+
+.task-description {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 22px 0 0;
+}
+
+/* ========================================
+   MUSTER UND ZAHLENFOLGEN
+   ======================================== */
+
+.pattern-sequence {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.pattern-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 auto;
+    min-width: 65px;
+    min-height: 85px;
+    padding: 12px 15px;
+    border: 2px solid #64748b;
+    border-radius: 14px;
+    background: #475569;
+    color: #ffffff;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+}
+
+.pattern-cell.missing {
+    background: #6366f1;
+    border: 2px dashed #c7d2fe;
+    color: #ffffff;
+}
+
+.pattern-cell.correct {
+    background: #15803d;
+    border-color: #4ade80;
+    color: #ffffff;
+}
+
+.pattern-cell.revealed {
+    background: #2563eb;
+    border-color: #93c5fd;
+    color: #ffffff;
+}
+
+.pattern-cell.wrong {
+    background: #b91c1c;
+    border-color: #fca5a5;
+    color: #ffffff;
+}
+
+.pattern-cell.clickable {
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+        transform 0.12s,
+        background 0.15s,
+        border-color 0.15s;
+}
+
+.pattern-cell.clickable:hover:not(:disabled) {
+    background: #64748b;
+    border-color: #c7d2fe;
+    transform: translateY(-3px);
+}
+
+.pattern-cell.clickable:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.pattern-cell:disabled {
+    cursor: default;
+}
+
+.pattern-cell.corrected {
+    background: #15803d;
+    border-color: #4ade80;
+}
+
+.pattern-cell .old-value {
+    text-decoration: line-through;
+    opacity: 0.6;
+    font-size: 0.6em;
+}
+
+.pattern-cell .new-value {
+    font-size: 1em;
+    font-weight: 700;
+}
+
+/* ========================================
+   FARBEN UND FIGUREN
+   ======================================== */
+
+.pattern-shape {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(30px, 5vw, 50px);
+    line-height: 1;
+}
+
+.shape-circle,
+.shape-square,
+.shape-triangle,
+.shape-diamond {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: var(--shape-color, #60a5fa);
+    flex-shrink: 0;
+}
+
+.shape-circle {
+    border-radius: 50%;
+}
+
+.shape-square {
+    border-radius: 4px;
+}
+
+.shape-triangle {
+    clip-path: polygon(
+        50% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.shape-diamond {
+    clip-path: polygon(
+        50% 0,
+        100% 50%,
+        50% 100%,
+        0 50%
+    );
+}
+
+/* ========================================
+   ANTWORTMÖGLICHKEITEN
+   ======================================== */
+
+.answer-panel {
+    padding: 5px 0 10px;
+}
+
+.answer-panel h2 {
+    text-align: center;
+    color: #475569;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+.answer-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 85px;
+    min-width: 0;
+    padding: 12px;
+    background: #f8fafc;
+    border: 2px solid #dce3ed;
+    border-radius: 14px;
+    color: #243247;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition:
+        background 0.15s,
+        border-color 0.15s,
+        transform 0.1s;
+}
+
+.answer-option:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: #818cf8;
+    transform: translateY(-2px);
+}
+
+.answer-option:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.answer-option.correct {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #15803d;
+}
+
+.answer-option.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #b91c1c;
+}
+
+.answer-option.revealed {
+    background: #dbeafe;
+    border-color: #60a5fa;
+    color: #1d4ed8;
+}
+
+.answer-option:disabled {
+    cursor: default;
+}
+
+.answer-option:disabled:not(.correct):not(.wrong):not(.revealed) {
+    opacity: 0.55;
+}
+
+/* ========================================
+   RÜCKMELDUNGEN
+   ======================================== */
+
+.pattern-feedback {
+    min-height: 55px;
+    padding: 15px 10px;
+    text-align: center;
+    color: #64748b;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.pattern-feedback.success {
+    color: #15803d;
+    font-size: 23px;
+}
+
+.pattern-feedback.error {
+    color: #dc2626;
+}
+
+.pattern-feedback.info {
+    color: #2563eb;
+}
+
+/* ========================================
+   HINWEIS
+   ======================================== */
+
+.hint-panel {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 5px solid #eab308;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 0 0 18px;
+}
+
+.hint-panel h3 {
+    color: #92400e;
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.hint-panel p {
+    color: #78350f;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   ERKLÄRUNG
+   ======================================== */
+
+.explanation-panel {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 5px solid #22c55e;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+}
+
+.explanation-panel h3 {
+    color: #166534;
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.explanation-panel p {
+    color: #166534;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-line;
+}
+
+/* ========================================
+   VISUELLE ERKLÄRUNG
+   ======================================== */
+
+.explanation-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.explanation-visual:empty {
+    display: none;
+}
+
+.explanation-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 45px;
+    min-height: 48px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 1px solid #86efac;
+    border-radius: 9px;
+    color: #166534;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.explanation-cell.highlight {
+    background: #16a34a;
+    border-color: #15803d;
+    color: #ffffff;
+}
+
+.explanation-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    color: #15803d;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.explanation-operation {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.explanation-visual svg {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.pattern-button {
+    min-height: 46px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: filter 0.15s;
+}
+
+.pattern-button:hover:not(:disabled) {
+    filter: brightness(0.94);
+}
+
+.pattern-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.pattern-button.primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.pattern-button.secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.pattern-button.hint {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.pattern-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+#new-task {
+    min-width: 180px;
+}
+
+/* ========================================
+   TASTATURFOKUS
+   ======================================== */
+
+.pattern-game button:focus-visible,
+.pattern-game select:focus-visible {
+    outline: 3px solid #818cf8;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   VOLLBILDMODUS
+   ======================================== */
+
+.pattern-game:fullscreen {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    padding: 25px 40px;
+    overflow-y: auto;
+    background: #ffffff;
+}
+
+.pattern-game:fullscreen .pattern-board {
+    padding: 40px 25px;
+}
+
+.pattern-game:fullscreen .pattern-cell {
+    min-height: 100px;
+    min-width: 85px;
+    font-size: 48px;
+}
+
+.pattern-game:fullscreen .answer-option {
+    min-height: 95px;
+    font-size: 42px;
+}
+
+.pattern-game:fullscreen .pattern-board h2 {
+    font-size: 34px;
+}
+
+/* ========================================
+   TABLETS
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    .pattern-toolbar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pattern-setting {
+        min-width: 0;
+    }
+
+    .pattern-sequence {
+        gap: 9px;
+    }
+
+    .pattern-cell {
+        min-width: 55px;
+        min-height: 70px;
+        padding: 10px 12px;
+    }
+
+    .pattern-game:fullscreen {
+        padding: 20px;
+    }
+
+    .pattern-game:fullscreen .pattern-cell {
+        min-width: 60px;
+        min-height: 80px;
+        font-size: 36px;
+    }
+}
+
+/* ========================================
+   SMARTPHONES
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .pattern-main {
+        padding: 15px 10px 25px;
+    }
+
+    .pattern-game {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .pattern-toolbar {
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .pattern-setting label {
+        font-size: 13px;
+    }
+
+    .pattern-setting select {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .pattern-statistics {
+        gap: 6px;
+        margin-bottom: 15px;
+    }
+
+    .stat-item {
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 4px;
+        text-align: center;
+    }
+
+    .stat-icon {
+        font-size: 23px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+
+    .stat-item strong {
+        font-size: 23px;
+    }
+
+    .pattern-board {
+        padding: 22px 10px;
+        margin-bottom: 15px;
+    }
+
+    .pattern-board h2 {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+
+    .task-label {
+        font-size: 12px;
+    }
+
+    .pattern-sequence {
+        gap: 6px;
+    }
+
+    .pattern-cell {
+        min-width: 38px;
+        min-height: 55px;
+        padding: 7px 9px;
+        border-radius: 9px;
+        font-size: 25px;
+    }
+
+    .task-description {
+        font-size: 14px;
+    }
+
+    .pattern-shape {
+        font-size: 32px;
+    }
+
+    .shape-circle,
+    .shape-square,
+    .shape-triangle,
+    .shape-diamond {
+        width: 28px;
+        height: 28px;
+    }
+
+    .answer-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .answer-option {
+        min-height: 65px;
+        font-size: 28px;
+    }
+
+    .answer-panel h2 {
+        font-size: 16px;
+    }
+
+    .pattern-feedback {
+        font-size: 16px;
+    }
+
+    .pattern-feedback.success {
+        font-size: 20px;
+    }
+
+    .pattern-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .pattern-button {
+        font-size: 14px;
+        padding: 11px 8px;
+    }
+
+    #new-task {
+        min-width: 0;
+    }
+
+    .hint-panel,
+    .explanation-panel {
+        padding: 15px;
+    }
+
+    .hint-panel p,
+    .explanation-panel p {
+        font-size: 15px;
+    }
+
+    .explanation-cell {
+        min-width: 32px;
+        min-height: 38px;
+        padding: 6px;
+        font-size: 18px;
+    }
+
+    .explanation-operation {
+        font-size: 12px;
+    }
+
+    .pattern-game:fullscreen {
+        padding: 12px;
+    }
+
+    .pattern-game:fullscreen .pattern-board {
+        padding: 20px 10px;
+    }
+
+    .pattern-game:fullscreen .pattern-cell {
+        min-width: 38px;
+        min-height: 55px;
+        font-size: 25px;
+    }
+
+    .pattern-game:fullscreen .answer-option {
+        min-height: 65px;
+        font-size: 28px;
+    }
+
+    .pattern-game:fullscreen .pattern-board h2 {
+        font-size: 23px;
+    }
+}
+
+/* ========================================
+   REDUZIERTE ANIMATIONEN
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pattern-game *,
+    .pattern-game *::before,
+    .pattern-game *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

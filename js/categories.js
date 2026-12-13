@@ -26,11 +26,11 @@ const categories = [
                 url: "../aufgaben/codeknacker.html"
             },
             {
-                icon: "🧠",
-                title: "logicPuzzles",
-                description: "logicPuzzlesDescription",
-                url: null
-            }
+                icon: "🧩",
+                title: "patternBreaker",
+                description: "patternBreakerDescription",
+                url: "../aufgaben/musterknacker.html"
+            },
         ]
     },
     {
