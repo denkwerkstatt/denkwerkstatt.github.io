@@ -28,7 +28,7 @@ const texts = {
         wrong: "Noch nicht richtig. Versuche es erneut!",
         select: "Wähle ein Streichholz aus.",
         selected: "Verschiebe das Streichholz auf einen freien Platz.",
-        hintText: "Verschiebe das blaue Streichholz auf die grüne Position.",
+        hintText: "Lege ein Streichholz auf die grün markierte Position.",
         solutionText: "So lautet eine mögliche Lösung.",
         fullscreenError: "Vollbild ist hier nicht verfügbar."
     },
@@ -55,7 +55,7 @@ const texts = {
         wrong: "Not quite right. Try again!",
         select: "Select a matchstick.",
         selected: "Move the matchstick to an empty position.",
-        hintText: "Move the blue matchstick to the green position.",
+        hintText: "Move a matchstick to the green position.",
         solutionText: "Here is one possible solution.",
         fullscreenError: "Fullscreen is not available here."
     },
@@ -82,7 +82,7 @@ const texts = {
         wrong: "Ще неправильно. Спробуй знову!",
         select: "Вибери сірник.",
         selected: "Перемісти сірник на вільне місце.",
-        hintText: "Перемісти синій сірник на зелену позицію.",
+        hintText: "Перемісти сірник на позначене зеленим місце.",
         solutionText: "Ось один із можливих розв’язків.",
         fullscreenError: "Повноекранний режим недоступний."
     }
@@ -1189,7 +1189,7 @@ function showHint() {
 
     selected = null;
 
-    hintFrom = differences.remove[0];
+    hintFrom = null;
     hintTo = differences.add[0];
 
     feedbackKey = "hintText";
