@@ -1,86 +1,133 @@
+
+/* ========================================
+   ZAHLENDETEKTIV – DENKWERKSTATT
+   ======================================== */
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f0f4f8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f3fa;
     color: #243247;
 }
 
-header {
-    background: #234876;
+/* ========================================
+   HEADER
+   ======================================== */
+
+.detective-header {
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #234876,
+        #3974b8
+    );
     color: white;
-    padding: 20px;
     text-align: center;
+    padding: 25px 20px;
 }
 
-header h1 {
-    font-size: 40px;
+.detective-header h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    margin: 0 0 12px;
+}
+
+.detective-header p {
+    font-size: 17px;
     margin: 0;
 }
 
-header p {
-    margin-bottom: 0;
+/* ========================================
+   SPRACHAUSWAHL
+   ======================================== */
+
+.language-switcher {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    display: flex;
+    gap: 6px;
 }
+
+.language-switcher button {
+    min-width: 40px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.language-switcher button:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.language-switcher button.active {
+    background: white;
+    color: #234876;
+    border-color: white;
+}
+
+/* ========================================
+   HAUPTBEREICH
+   ======================================== */
 
 main {
+    width: 100%;
     max-width: 1400px;
-    margin: auto;
+    margin: 0 auto;
     padding: 25px;
+    flex: 1;
 }
 
-main > a {
+/* ========================================
+   ZURÜCK-BUTTON
+   ======================================== */
+
+.dw-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 11px 18px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    background: white;
     color: #234876;
     text-decoration: none;
-    font-weight: bold;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: background 0.15s;
 }
 
-
-/* Startseite */
-
-.aufgaben-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+.dw-back:hover {
+    background: #e8eff9;
 }
 
-.aufgaben-karte {
-    flex: 1 1 250px;
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 4px 12px #00000012;
-    transition: 0.2s;
-}
-
-.aufgaben-karte:hover {
-    transform: translateY(-4px);
-}
-
-.symbol {
-    font-size: 40px;
-}
-
-.inaktiv {
-    opacity: 0.5;
-}
-
-
-/* Einstellungen */
+/* ========================================
+   EINSTELLUNGEN
+   ======================================== */
 
 .einstellungen {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 25px;
-    margin: 25px 0;
-    padding: 20px;
     background: white;
-    border-radius: 12px;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
 }
 
 .einstellung {
@@ -90,143 +137,210 @@ main > a {
 }
 
 .einstellung label {
-    font-size: 18px;
-    font-weight: bold;
+    font-size: 17px;
+    font-weight: 700;
 }
 
 .einstellung select {
-    padding: 10px 15px;
-    font-size: 18px;
-    border: 1px solid #ccd5df;
+    min-height: 44px;
+    padding: 9px 14px;
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
     background: white;
     color: #243247;
+    font-size: 16px;
     cursor: pointer;
 }
 
-
-/* Spielbereich */
+/* ========================================
+   SPIELBEREICH
+   ======================================== */
 
 .spielbereich {
-    display: flex;
-    align-items: flex-start;
-    gap: 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
 }
+
+/* ========================================
+   ZAHLENFELD
+   ======================================== */
 
 .zahlenfeld {
     display: grid;
-    grid-template-columns: repeat(10, 1fr);
+    grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: 5px;
-    flex: 1;
-    min-width: 0;
-    max-width: 650px;
+    width: 100%;
+    align-content: start;
 }
 
+.zahlenfeld button,
 .zahl {
-    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    padding: 4px;
     background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
     color: #243247;
-    border: 1px solid #ccd5df;
-    border-radius: 6px;
-    padding: 0;
-    font-size: clamp(12px, 2.5vw, 24px);
+    font-size: clamp(18px, 2vw, 27px);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
-    transition: 0.15s;
+    user-select: none;
+    touch-action: manipulation;
+    transition:
+        background 0.12s,
+        border-color 0.12s;
 }
 
-.zahl:hover {
-    background: #dbeafe;
+.zahlenfeld button:hover:not(:disabled) {
+    background: #e8eff9;
+    border-color: #3974b8;
 }
 
-.zahl.ausgeschlossen {
-    background: #dce1e7;
-    color: #999;
+/* Ausgeschlossene Zahlen */
+
+.zahlenfeld .excluded,
+.zahlenfeld .ausgeschlossen {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #94a3b8;
     text-decoration: line-through;
 }
 
-.zahl.richtig {
-    background: #27965b;
+/* Richtige Antwort */
+
+.zahlenfeld .correct,
+.zahlenfeld .richtig {
+    background: #238457;
+    border-color: #166534;
     color: white;
-    border-color: #27965b;
-    font-weight: bold;
+    font-weight: 700;
     text-decoration: none;
 }
 
+/* Angezeigte Lösung */
 
-/* Hinweise */
-
-.hinweisbereich {
-    flex: 1;
-    min-width: 0;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-}
-
-.hinweisbereich h2 {
-    margin-top: 0;
-}
-
-.hinweise {
-    font-size: 23px;
-    line-height: 1.6;
-    padding-left: 30px;
-}
-
-.hinweise li {
-    margin-bottom: 15px;
-}
-
-#meldung {
-    font-size: 25px;
-    font-weight: bold;
-    color: #27965b;
-}
-
-
-/* Buttons */
-
-button {
-    background: #234876;
+.zahlenfeld .revealed,
+.zahlenfeld .loesung {
+    background: #2563eb;
+    border-color: #1d4ed8;
     color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 20px;
-    font-size: 18px;
-    cursor: pointer;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-button:hover {
-    background: #35659e;
-}
-
-button:disabled {
-    opacity: 0.5;
+.zahlenfeld button:disabled {
     cursor: default;
 }
 
+/* ========================================
+   HINWEISBEREICH
+   ======================================== */
 
-/* Steuerung: 2 Spalten und 2 Reihen */
+.hinweisbereich {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.hinweisbereich h2 {
+    font-size: 25px;
+    margin: 0 0 20px;
+}
+
+.hinweise {
+    margin: 0;
+    padding-left: 32px;
+}
+
+.hinweise:empty {
+    display: none;
+}
+
+.hinweise li {
+    padding: 14px 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: #f0f5fc;
+    font-size: clamp(17px, 1.6vw, 23px);
+    line-height: 1.5;
+}
+
+.hinweise li::marker {
+    color: #234876;
+    font-weight: 700;
+}
+
+/* ========================================
+   RÜCKMELDUNGEN
+   ======================================== */
+
+#meldung {
+    margin: 15px 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#meldung:empty {
+    display: none;
+}
+
+#meldung.success,
+#meldung.richtig {
+    color: #15803d;
+}
+
+#meldung.error,
+#meldung.falsch {
+    color: #dc2626;
+}
+
+#meldung.info {
+    color: #2563eb;
+}
+
+/* ========================================
+   STEUERUNG
+   ======================================== */
 
 .steuerung {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
 .steuerung button {
-    width: 100%;
     min-height: 50px;
     padding: 12px 10px;
-    text-align: center;
-    font-size: 18px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
     line-height: 1.3;
+    cursor: pointer;
+    touch-action: manipulation;
     transition: filter 0.15s;
 }
 
 .steuerung button:hover:not(:disabled) {
-    filter: brightness(1.12);
+    filter: brightness(1.1);
+}
+
+.steuerung button:disabled {
+    opacity: 0.45;
+    cursor: default;
 }
 
 #hinweis {
@@ -234,7 +348,7 @@ button:disabled {
 }
 
 #neu {
-    background: #287c58;
+    background: #267858;
 }
 
 #loesung {
@@ -245,69 +359,155 @@ button:disabled {
     background: #64748b;
 }
 
+/* ========================================
+   TASTATURFOKUS
+   ======================================== */
 
-/* Footer */
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
 
 footer {
+    padding: 20px;
     text-align: center;
-    padding: 25px;
     color: #64748b;
+    font-size: 14px;
 }
 
+/* ========================================
+   TABLETS
+   ======================================== */
 
-/* Kleine Bildschirme */
-
-@media (max-width: 850px) {
-
-    .spielbereich {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .zahlenfeld {
-        width: 100%;
-    }
-
-    .hinweisbereich {
-        width: 100%;
-    }
-
-    .einstellungen {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    header h1 {
-        font-size: 30px;
-    }
-
-    .hinweise {
-        font-size: 20px;
-    }
-
-}
-
-
-/* Smartphones */
-
-@media (max-width: 480px) {
+@media (max-width: 1000px) {
 
     main {
-        padding: 15px;
+        padding: 20px;
+    }
+
+    .spielbereich {
+        gap: 18px;
     }
 
     .hinweisbereich {
-        padding: 15px;
+        padding: 18px;
+    }
+
+    .zahlenfeld button,
+    .zahl {
+        font-size: 20px;
     }
 
     .steuerung button {
         font-size: 14px;
-        padding: 10px 5px;
+    }
+}
+
+/* ========================================
+   SMARTPHONES
+   ======================================== */
+
+@media (max-width: 700px) {
+
+    .detective-header {
+        padding: 18px 12px 22px;
+    }
+
+    .language-switcher {
+        position: static;
+        justify-content: flex-end;
+        margin-bottom: 15px;
+    }
+
+    .detective-header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 15px 10px;
+    }
+
+    .dw-back {
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .einstellungen {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 15px;
+        margin-bottom: 18px;
     }
 
     .einstellung {
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
     }
 
+    .einstellung label {
+        font-size: 14px;
+    }
+
+    .einstellung select {
+        width: 100%;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .spielbereich {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .zahlenfeld {
+        gap: 4px;
+    }
+
+    .zahlenfeld button,
+    .zahl {
+        font-size: clamp(13px, 4vw, 23px);
+        border-radius: 5px;
+        padding: 2px;
+    }
+
+    .hinweisbereich {
+        padding: 16px;
+    }
+
+    .hinweisbereich h2 {
+        font-size: 22px;
+    }
+
+    .hinweise li {
+        font-size: 17px;
+        padding: 10px;
+    }
+
+    .steuerung button {
+        min-height: 48px;
+        font-size: 14px;
+    }
+
+    #meldung {
+        font-size: 18px;
+    }
+}
+
+/* ========================================
+   REDUZIERTE ANIMATIONEN
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
 }

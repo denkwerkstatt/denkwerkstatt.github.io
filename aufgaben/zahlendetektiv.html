@@ -1,55 +1,129 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>Zahlendetektiv</title>
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon"
+          type="image/svg+xml"
+          href="/favicon.svg">
 
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet"
+          href="../css/style.css">
+
     <script src="../js/zahlendetektiv.js" defer></script>
 </head>
 
 <body>
 
-    <header>
-        <h1>🔎 Zahlendetektiv</h1>
-        <p>Welche Zahl suche ich?</p>
+    <header class="detective-header">
+
+        <div class="language-switcher">
+
+            <button type="button"
+                    data-language="de"
+                    aria-label="Deutsch"
+                    aria-pressed="true"
+                    class="active">
+                DE
+            </button>
+
+            <button type="button"
+                    data-language="en"
+                    aria-label="English"
+                    aria-pressed="false">
+                EN
+            </button>
+
+            <button type="button"
+                    data-language="uk"
+                    aria-label="Українська"
+                    aria-pressed="false">
+                UA
+            </button>
+
+        </div>
+
+        <h1>
+            <span aria-hidden="true">🔎</span>
+            <span data-text="title">Zahlendetektiv</span>
+        </h1>
+
+        <p data-text="subtitle">
+            Welche Zahl suche ich?
+        </p>
+
     </header>
 
     <main>
 
-        <a href="../index.html">← Startseite</a>
+        <a class="dw-back"
+           href="../kategorien/logik.html"
+           data-text="back">
+            ← Logik &amp; Rätsel
+        </a>
 
         <div class="einstellungen">
 
             <div class="einstellung">
 
-                <label for="zahlenraum">
+                <label for="zahlenraum"
+                       data-text="numberRange">
                     Zahlenraum:
                 </label>
 
                 <select id="zahlenraum">
-                    <option value="25">1 bis 25</option>
-                    <option value="50">1 bis 50</option>
-                    <option value="100" selected>1 bis 100</option>
+
+                    <option value="25"
+                            data-text="range25">
+                        1 bis 25
+                    </option>
+
+                    <option value="50"
+                            data-text="range50">
+                        1 bis 50
+                    </option>
+
+                    <option value="100"
+                            data-text="range100"
+                            selected>
+                        1 bis 100
+                    </option>
+
                 </select>
 
             </div>
 
             <div class="einstellung">
 
-                <label for="schwierigkeit">
+                <label for="schwierigkeit"
+                       data-text="difficulty">
                     Schwierigkeit:
                 </label>
 
                 <select id="schwierigkeit">
-                    <option value="leicht">Leicht</option>
-                    <option value="mittel" selected>Mittel</option>
-                    <option value="schwer">Schwer</option>
+
+                    <option value="leicht"
+                            data-text="easy">
+                        Leicht
+                    </option>
+
+                    <option value="mittel"
+                            data-text="medium"
+                            selected>
+                        Mittel
+                    </option>
+
+                    <option value="schwer"
+                            data-text="hard">
+                        Schwer
+                    </option>
+
                 </select>
 
             </div>
@@ -58,31 +132,47 @@
 
         <div class="spielbereich">
 
-            <div id="zahlenfeld" class="zahlenfeld"></div>
+            <div id="zahlenfeld"
+                 class="zahlenfeld">
+            </div>
 
             <div class="hinweisbereich">
 
-                <h2>Hinweise</h2>
+                <h2 data-text="clues">
+                    Hinweise
+                </h2>
 
-                <ol id="hinweise" class="hinweise"></ol>
+                <ol id="hinweise"
+                    class="hinweise">
+                </ol>
 
-                <p id="meldung" aria-live="polite"></p>
+                <p id="meldung"
+                   aria-live="polite">
+                </p>
 
                 <div class="steuerung">
 
-                    <button id="hinweis">
+                    <button type="button"
+                            id="hinweis"
+                            data-text="nextClue">
                         Nächster Hinweis
                     </button>
 
-                    <button id="neu">
+                    <button type="button"
+                            id="neu"
+                            data-text="newTask">
                         Neue Aufgabe
                     </button>
 
-                    <button id="loesung">
+                    <button type="button"
+                            id="loesung"
+                            data-text="showSolution">
                         Lösung anzeigen
                     </button>
 
-                    <button id="reset">
+                    <button type="button"
+                            id="reset"
+                            data-text="resetNumbers">
                         Zahlen zurücksetzen
                     </button>
 
@@ -94,7 +184,7 @@
 
     </main>
 
-    <footer>
+    <footer data-text="footer">
         DenkWerkstatt – Mathematik und Informatik
     </footer>
 
