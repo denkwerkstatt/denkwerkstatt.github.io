@@ -1,0 +1,834 @@
+
+/* ========================================
+   VERKEHRSCHAOS – DENKWERKSTATT
+   ======================================== */
+
+.traffic-main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+    flex: 1;
+}
+
+.traffic-game {
+    width: 100%;
+    color: #243247;
+}
+
+.traffic-game *,
+.traffic-game *::before,
+.traffic-game *::after {
+    box-sizing: border-box;
+}
+
+.traffic-game [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   SPIELREGELN
+   ======================================== */
+
+.traffic-rules {
+    margin-bottom: 20px;
+    background: white;
+    border: 1px solid #dce5f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.traffic-rules summary {
+    padding: 16px 20px;
+    color: #234876;
+    background: #eaf1fa;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+
+.traffic-rules summary:hover {
+    background: #dfeafa;
+}
+
+.rules-content {
+    padding: 15px 20px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.rules-content p {
+    margin: 0 0 10px;
+}
+
+.rules-content ul {
+    padding-left: 24px;
+    margin: 8px 0 14px;
+}
+
+.rules-content li {
+    margin-bottom: 4px;
+}
+
+.rules-content .rules-control {
+    padding: 12px;
+    margin: 0;
+    background: #f0f5fc;
+    border-radius: 8px;
+    color: #345579;
+    font-size: 15px;
+}
+
+/* ========================================
+   EINSTELLUNGEN
+   ======================================== */
+
+.traffic-settings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    background: white;
+    border-radius: 12px;
+}
+
+.traffic-setting {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.traffic-setting label {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.traffic-setting select {
+    min-height: 42px;
+    padding: 9px 14px;
+    background: white;
+    color: #243247;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.fullscreen-button {
+    min-height: 42px;
+    padding: 10px 18px;
+    background: #234876;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fullscreen-button:hover {
+    background: #3974b8;
+}
+
+/* ========================================
+   STATISTIK
+   ======================================== */
+
+.traffic-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 10px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    text-align: center;
+}
+
+.stat-card span {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-card strong {
+    color: #234876;
+    font-size: 32px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   SPIELLAYOUT
+   ======================================== */
+
+.traffic-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+}
+
+.traffic-board-area {
+    min-width: 0;
+}
+
+/* ========================================
+   PARKPLATZ
+   ======================================== */
+
+.traffic-board-wrapper {
+    width: 100%;
+    padding: 12px;
+    background: #273341;
+    border: 4px solid #344454;
+    border-radius: 16px;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12);
+}
+
+.traffic-board {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.board-background {
+    fill: #45515e;
+}
+
+.board-cell {
+    fill: #45515e;
+    stroke: #66717d;
+    stroke-width: 1.5;
+}
+
+.board-cell:nth-child(even) {
+    fill: #485563;
+}
+
+.board-border {
+    fill: none;
+    stroke: #8995a2;
+    stroke-width: 3;
+    pointer-events: none;
+}
+
+/* ========================================
+   AUSGANG
+   ======================================== */
+
+.exit-zone {
+    fill: #86cda0;
+    stroke: #4a9b70;
+    stroke-width: 2;
+}
+
+.exit-arrow {
+    fill: none;
+    stroke: #195e37;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.exit-label {
+    fill: #195e37;
+    font-size: 13px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* ========================================
+   FAHRZEUGE
+   ======================================== */
+
+.vehicle {
+    cursor: grab;
+    touch-action: none;
+    outline: none;
+}
+
+.vehicle * {
+    pointer-events: none;
+}
+
+.vehicle.dragging {
+    cursor: grabbing;
+}
+
+.vehicle-shadow {
+    fill: #17212b;
+    opacity: 0.65;
+}
+
+.vehicle-body {
+    stroke: #202830;
+    stroke-width: 2;
+}
+
+.vehicle-roof {
+    fill: white;
+    opacity: 0.12;
+}
+
+.vehicle-window {
+    fill: #263e50;
+    stroke: rgba(255, 255, 255, 0.25);
+    stroke-width: 1;
+}
+
+.vehicle-windshield {
+    fill: #b9dce8;
+    stroke: #263e50;
+    stroke-width: 1;
+}
+
+.vehicle-wheel {
+    fill: #18212b;
+}
+
+.vehicle-headlight {
+    fill: #fff3bd;
+}
+
+.vehicle-taillight {
+    fill: #a51d2d;
+}
+
+.vehicle-bumper {
+    fill: #263341;
+    opacity: 0.7;
+}
+
+.vehicle:hover .vehicle-body {
+    stroke: #dbeafe;
+    stroke-width: 3;
+}
+
+.vehicle.selected .vehicle-body,
+.vehicle:focus-visible .vehicle-body {
+    stroke: white;
+    stroke-width: 4;
+}
+
+.vehicle.hinted .vehicle-body {
+    stroke: #facc15;
+    stroke-width: 5;
+    animation: traffic-hint-pulse 1s infinite alternate;
+}
+
+.vehicle.target .vehicle-body {
+    stroke: #8e2525;
+}
+
+.vehicle.target.selected .vehicle-body {
+    stroke: white;
+    stroke-width: 4;
+}
+
+.vehicle.target.hinted .vehicle-body {
+    stroke: #facc15;
+    stroke-width: 5;
+}
+
+.vehicle.target.won .vehicle-body {
+    stroke: #86efac;
+    stroke-width: 5;
+}
+
+.vehicle-number {
+    fill: white;
+    font-size: 18px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+.hint-arrow {
+    fill: none;
+    stroke: #facc15;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+@keyframes traffic-hint-pulse {
+
+    from {
+        stroke-opacity: 0.55;
+    }
+
+    to {
+        stroke-opacity: 1;
+    }
+}
+
+/* ========================================
+   RÜCKMELDUNG
+   ======================================== */
+
+.traffic-feedback {
+    min-height: 48px;
+    margin-top: 15px;
+    padding: 12px 16px;
+    background: white;
+    border-radius: 10px;
+    color: #345579;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.traffic-feedback:empty {
+    display: none;
+}
+
+.traffic-feedback.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.traffic-feedback.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.traffic-feedback.info {
+    background: #eaf1fa;
+    color: #234876;
+}
+
+/* ========================================
+   STEUERUNGSPANEL
+   ======================================== */
+
+.traffic-panel {
+    min-width: 0;
+    padding: 20px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.traffic-panel h2 {
+    margin: 0 0 18px;
+    color: #234876;
+    font-size: 22px;
+}
+
+/* ========================================
+   AUSGEWÄHLTES FAHRZEUG
+   ======================================== */
+
+.selected-vehicle {
+    padding: 14px;
+    margin-bottom: 18px;
+    background: #f0f4fa;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.selected-vehicle > span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vehicle-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65px;
+    margin: 10px 0;
+}
+
+.vehicle-preview svg {
+    display: block;
+    width: auto;
+    height: 65px;
+    max-width: 100%;
+}
+
+.vehicle-preview .preview-car {
+    width: 100px;
+    height: 40px;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+}
+
+#vehicle-info {
+    margin: 0;
+    color: #345579;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* ========================================
+   RICHTUNGSTASTEN
+   ======================================== */
+
+.direction-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 54px);
+    grid-template-rows: repeat(3, 48px);
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 24px;
+}
+
+.direction-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 9px;
+    background: #e4edf8;
+    color: #234876;
+    font-size: 28px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.direction-button:hover:not(:disabled) {
+    background: #234876;
+    color: white;
+}
+
+.direction-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.direction-button:disabled {
+    background: #f0f2f5;
+    color: #b5bfcb;
+    cursor: default;
+}
+
+#move-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#move-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#move-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+#move-down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.direction-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    grid-column: 2;
+    grid-row: 2;
+    color: #94a3b8;
+    font-size: 23px;
+}
+
+/* ========================================
+   AKTIONSBUTTONS
+   ======================================== */
+
+.traffic-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.action-button {
+    min-height: 46px;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: filter 0.15s;
+}
+
+.action-button:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+.action-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.action-button.primary {
+    background: #234876;
+}
+
+.action-button.secondary {
+    background: #64748b;
+}
+
+.action-button.hint {
+    background: #267858;
+}
+
+.action-button.solution {
+    background: #b87924;
+}
+
+/* ========================================
+   HINWEISE
+   ======================================== */
+
+.traffic-hint {
+    margin-top: 18px;
+    padding: 14px;
+    background: #fff7db;
+    border: 1px solid #f1d88a;
+    border-radius: 10px;
+    color: #785719;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.traffic-hint strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.traffic-hint p {
+    margin: 0;
+}
+
+/* ========================================
+   TASTATURFOKUS
+   ======================================== */
+
+.traffic-game button:focus-visible,
+.traffic-game select:focus-visible,
+.traffic-game summary:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   VOLLBILDMODUS
+   ======================================== */
+
+.traffic-game:fullscreen,
+.traffic-game.is-fullscreen {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    overflow: auto;
+    background: #f0f3fa;
+}
+
+.traffic-game.is-fullscreen:not(:fullscreen) {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+.traffic-game:fullscreen .traffic-layout,
+.traffic-game.is-fullscreen .traffic-layout {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.traffic-game:fullscreen .traffic-board,
+.traffic-game.is-fullscreen .traffic-board {
+    max-height: 70vh;
+}
+
+.traffic-game:fullscreen .traffic-settings,
+.traffic-game:fullscreen .traffic-stats,
+.traffic-game:fullscreen .traffic-rules,
+.traffic-game.is-fullscreen .traffic-settings,
+.traffic-game.is-fullscreen .traffic-stats,
+.traffic-game.is-fullscreen .traffic-rules {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========================================
+   TABLETS
+   ======================================== */
+
+@media (max-width: 950px) {
+
+    .traffic-main {
+        padding: 20px;
+    }
+
+    .traffic-layout {
+        grid-template-columns: minmax(0, 1fr) 240px;
+        gap: 15px;
+    }
+
+    .traffic-panel {
+        padding: 15px;
+    }
+
+    .traffic-board-wrapper {
+        padding: 8px;
+    }
+
+    .action-button {
+        font-size: 14px;
+    }
+
+    .stat-card strong {
+        font-size: 28px;
+    }
+}
+
+/* ========================================
+   SMARTPHONES
+   ======================================== */
+
+@media (max-width: 700px) {
+
+    .traffic-main {
+        padding: 15px 10px;
+    }
+
+    .traffic-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .traffic-settings {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .traffic-setting {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .traffic-setting label {
+        font-size: 14px;
+    }
+
+    .traffic-setting select {
+        font-size: 14px;
+    }
+
+    .fullscreen-button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .traffic-stats {
+        gap: 7px;
+    }
+
+    .stat-card {
+        padding: 12px 5px;
+    }
+
+    .stat-card span {
+        font-size: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 26px;
+    }
+
+    .traffic-board-wrapper {
+        padding: 5px;
+        border-width: 3px;
+        border-radius: 12px;
+    }
+
+    .traffic-board {
+        max-height: none;
+    }
+
+    .traffic-panel {
+        padding: 16px;
+    }
+
+    .traffic-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #new-game {
+        grid-column: 1 / -1;
+    }
+
+    .direction-pad {
+        grid-template-columns: repeat(3, 60px);
+        grid-template-rows: repeat(3, 50px);
+    }
+
+    .traffic-rules summary {
+        padding: 13px 15px;
+        font-size: 16px;
+    }
+
+    .rules-content {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .rules-content .rules-control {
+        font-size: 13px;
+    }
+
+    .traffic-game:fullscreen,
+    .traffic-game.is-fullscreen {
+        padding: 10px;
+    }
+}
+
+/* ========================================
+   REDUZIERTE ANIMATIONEN
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .traffic-game *,
+    .traffic-game *::before,
+    .traffic-game *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

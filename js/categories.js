@@ -31,6 +31,12 @@ const categories = [
                 description: "patternBreakerDescription",
                 url: "../aufgaben/musterknacker.html"
             },
+            {
+                icon: "🚗",
+                title: "trafficJam",
+                description: "trafficJamDescription",
+                url: "../aufgaben/verkehrschaos.html"
+            }
         ]
     },
     {

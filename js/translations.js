@@ -37,6 +37,9 @@ const translations = {
         patternBreaker: "Muster-Knacker",
         patternBreakerDescription: "Entdecke Muster, erkenne Regeln und setze Folgen fort!",
 
+        trafficJam: "Verkehrschaos",
+        trafficJamDescription: "Verschiebe die Fahrzeuge und befreie das rote Auto!",
+
         grade: "Klasse 3–4",
         comingSoon: "Demnächst",
         play: "Jetzt spielen",
@@ -83,6 +86,9 @@ const translations = {
         logicPuzzles: "Logic Puzzles",
         logicPuzzlesDescription: "Solve puzzles and think logically.",
 
+        trafficJam: "Traffic Jam",
+        trafficJamDescription: "Move the vehicles and free the red car!",
+
         grade: "Grades 3–4",
         comingSoon: "Coming soon",
         play: "Play now",
@@ -128,6 +134,9 @@ const translations = {
 
         logicPuzzles: "Логічні задачі",
         logicPuzzlesDescription: "Розв’язуй головоломки та мисли логічно.",
+
+        trafficJam: "Транспортний затор",
+        trafficJamDescription: "Переміщуй автомобілі та звільни шлях для червоної машини!",
 
         grade: "3–4 класи",
         comingSoon: "Незабаром",

@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Verkehrschaos – DenkWerkstatt</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="/favicon.svg">
+
+    <link rel="stylesheet"
+          href="../css/categories.css">
+
+    <link rel="stylesheet"
+          href="../css/verkehrschaos.css">
+
+</head>
+
+<body class="dw-page">
+
+    <!-- HEADER -->
+
+    <header class="dw-header">
+
+        <div class="language-switcher">
+
+            <button type="button"
+                    data-language="de"
+                    aria-label="Deutsch"
+                    aria-pressed="true"
+                    class="active">
+                DE
+            </button>
+
+            <button type="button"
+                    data-language="en"
+                    aria-label="English"
+                    aria-pressed="false">
+                EN
+            </button>
+
+            <button type="button"
+                    data-language="uk"
+                    aria-label="Українська"
+                    aria-pressed="false">
+                UA
+            </button>
+
+        </div>
+
+        <h1>
+            🚗
+            <span data-text="title">
+                Verkehrschaos
+            </span>
+        </h1>
+
+        <p data-text="subtitle">
+            Mach den Weg frei!
+        </p>
+
+    </header>
+
+    <!-- HAUPTBEREICH -->
+
+    <main class="traffic-main">
+
+        <a class="dw-back"
+           href="../kategorien/logik.html"
+           data-text="back">
+            ← Logik &amp; Rätsel
+        </a>
+
+        <section class="traffic-game"
+                 id="game">
+
+            <!-- SPIELREGELN -->
+
+            <details class="traffic-rules" open>
+
+                <summary data-text="rulesTitle">
+                    📖 Spielregeln
+                </summary>
+
+                <div class="rules-content">
+
+                    <p>
+
+                        <strong data-text="goalLabel">
+                            Dein Ziel:
+                        </strong>
+
+                        <span data-text="goal">
+                            Bringe das rote Auto zum Ausgang.
+                        </span>
+
+                    </p>
+
+                    <ul>
+
+                        <li data-text="rule1">
+                            Fahrzeuge dürfen nur vorwärts
+                            und rückwärts bewegt werden.
+                        </li>
+
+                        <li data-text="rule2">
+                            Fahrzeuge dürfen nicht gedreht
+                            werden.
+                        </li>
+
+                        <li data-text="rule3">
+                            Andere Fahrzeuge dürfen nicht
+                            übersprungen werden.
+                        </li>
+
+                        <li data-text="rule4">
+                            Versuche, das Rätsel mit möglichst
+                            wenigen Zügen zu lösen.
+                        </li>
+
+                    </ul>
+
+                    <p class="rules-control"
+                       data-text="controls">
+                        💡 Ziehe die Fahrzeuge mit der Maus
+                        oder dem Finger. Du kannst ein Fahrzeug
+                        auch auswählen und mit den Pfeiltasten
+                        bewegen.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <!-- EINSTELLUNGEN -->
+
+            <div class="traffic-settings">
+
+                <div class="traffic-setting">
+
+                    <label for="difficulty"
+                           data-text="difficulty">
+                        Schwierigkeit:
+                    </label>
+
+                    <select id="difficulty">
+
+                        <option value="easy"
+                                data-text="easy">
+                            Leicht
+                        </option>
+
+                        <option value="medium"
+                                data-text="medium"
+                                selected>
+                            Mittel
+                        </option>
+
+                        <option value="hard"
+                                data-text="hard">
+                            Schwer
+                        </option>
+
+                        <option value="expert"
+                                data-text="expert">
+                            Experte
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="button"
+                        id="fullscreen"
+                        class="fullscreen-button"
+                        data-text="fullscreen">
+                    ⛶ Vollbild
+                </button>
+
+            </div>
+
+            <!-- STATISTIK -->
+
+            <div class="traffic-stats">
+
+                <div class="stat-card">
+
+                    <span data-text="moves">
+                        Züge
+                    </span>
+
+                    <strong id="move-count">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span data-text="minimumMoves">
+                        Minimale Züge
+                    </span>
+
+                    <strong id="minimum-moves">
+                        –
+                    </strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span data-text="solved">
+                        Gelöste Rätsel
+                    </span>
+
+                    <strong id="solved-count">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- SPIELFELD UND STEUERUNG -->
+
+            <div class="traffic-layout">
+
+                <div class="traffic-board-area">
+
+                    <div class="traffic-board-wrapper">
+
+                        <svg id="board"
+                             class="traffic-board"
+                             viewBox="0 0 660 620"
+                             role="group"
+                             aria-label="Verkehrschaos Spielfeld">
+
+                        </svg>
+
+                    </div>
+
+                    <div id="feedback"
+                         class="traffic-feedback"
+                         role="status"
+                         aria-live="polite">
+                    </div>
+
+                </div>
+
+                <!-- BEDIENFELD -->
+
+                <aside class="traffic-panel">
+
+                    <h2 data-text="actions">
+                        Steuerung
+                    </h2>
+
+                    <div class="selected-vehicle">
+
+                        <span data-text="selectedVehicle">
+                            Ausgewähltes Fahrzeug
+                        </span>
+
+                        <div id="vehicle-preview"
+                             class="vehicle-preview">
+                        </div>
+
+                        <p id="vehicle-info"
+                           data-text="selectVehicle">
+                            Wähle ein Fahrzeug aus.
+                        </p>
+
+                    </div>
+
+                    <!-- RICHTUNGSTASTEN -->
+
+                    <div class="direction-pad">
+
+                        <button type="button"
+                                id="move-up"
+                                class="direction-button"
+                                data-aria="moveUp"
+                                aria-label="Nach oben"
+                                disabled>
+                            ↑
+                        </button>
+
+                        <button type="button"
+                                id="move-left"
+                                class="direction-button"
+                                data-aria="moveLeft"
+                                aria-label="Nach links"
+                                disabled>
+                            ←
+                        </button>
+
+                        <div class="direction-center">
+                            ✥
+                        </div>
+
+                        <button type="button"
+                                id="move-right"
+                                class="direction-button"
+                                data-aria="moveRight"
+                                aria-label="Nach rechts"
+                                disabled>
+                            →
+                        </button>
+
+                        <button type="button"
+                                id="move-down"
+                                class="direction-button"
+                                data-aria="moveDown"
+                                aria-label="Nach unten"
+                                disabled>
+                            ↓
+                        </button>
+
+                    </div>
+
+                    <!-- SPIELAKTIONEN -->
+
+                    <div class="traffic-actions">
+
+                        <button type="button"
+                                id="new-game"
+                                class="action-button primary"
+                                data-text="newGame">
+                            Neues Rätsel
+                        </button>
+
+                        <button type="button"
+                                id="undo"
+                                class="action-button secondary"
+                                data-text="undo">
+                            ↶ Rückgängig
+                        </button>
+
+                        <button type="button"
+                                id="reset"
+                                class="action-button secondary"
+                                data-text="reset">
+                            Neu starten
+                        </button>
+
+                        <button type="button"
+                                id="hint"
+                                class="action-button hint"
+                                data-text="hint">
+                            💡 Tipp
+                        </button>
+
+                        <button type="button"
+                                id="solution"
+                                class="action-button solution"
+                                data-text="solution">
+                            Lösung anzeigen
+                        </button>
+
+                    </div>
+
+                    <!-- HINWEISE -->
+
+                    <div id="hint-panel"
+                         class="traffic-hint"
+                         aria-live="polite"
+                         hidden>
+
+                        <strong data-text="hintTitle">
+                            💡 Dein Tipp
+                        </strong>
+
+                        <p id="hint-text"></p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="dw-footer"
+            data-text="footer">
+        DenkWerkstatt – Mathematik und Informatik
+    </footer>
+
+    <script src="../js/verkehrschaos.js"></script>
+
+</body>
+
+</html>
