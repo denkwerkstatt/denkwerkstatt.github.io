@@ -1,0 +1,149 @@
+
+.dw-rules {
+    margin: 0 0 20px;
+    background: #ffffff;
+    border: 1px solid #dbe3ee;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #24364b;
+}
+
+.dw-rules summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #edf2f8;
+    color: #234876;
+    list-style: none;
+    user-select: none;
+}
+
+.dw-rules summary::-webkit-details-marker {
+    display: none;
+}
+
+.dw-rules summary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.dw-rules[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.dw-rules summary:hover {
+    background: #e2eaf5;
+}
+
+.dw-rules summary:focus-visible {
+    outline: 2px solid #3974b8;
+    outline-offset: -3px;
+}
+
+.dw-rules-content {
+    padding: 18px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.dw-rules-content p {
+    margin: 0 0 12px;
+}
+
+.dw-rules-content ol,
+.dw-rules-content ul {
+    padding-left: 24px;
+    margin: 10px 0 16px;
+}
+
+.dw-rules-content li {
+    margin-bottom: 6px;
+}
+
+.dw-rules-example {
+    padding: 16px;
+    margin: 14px 0;
+    background: #f3f6fb;
+    border: 1px solid #dbe3ee;
+    border-radius: 10px;
+}
+
+.dw-rules-example-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.dw-rules-number-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 420px;
+    margin: 12px 0;
+}
+
+.dw-rules-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 8px;
+    border: 1px solid #dbe3ee;
+    background: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.dw-rules-number.is-excluded {
+    background: #e5e7eb;
+    color: #6b7280;
+    text-decoration: line-through;
+}
+
+.dw-rules-number.is-possible {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.dw-rules-tip {
+    padding: 12px 14px;
+    margin-top: 14px;
+    background: #eff6ff;
+    border-left: 4px solid #3974b8;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    .dw-rules summary {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .dw-rules-content {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .dw-rules-example {
+        padding: 10px;
+    }
+
+    .dw-rules-number-row {
+        gap: 5px;
+    }
+
+    .dw-rules-number {
+        min-height: 36px;
+        font-size: 16px;
+    }
+}

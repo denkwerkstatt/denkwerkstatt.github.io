@@ -3,7 +3,6 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -15,6 +14,9 @@
 
     <link rel="stylesheet"
           href="../css/zahlendetektiv.css">
+
+    <link rel="stylesheet"
+          href="../css/spielregeln.css">
 
     <script src="../js/zahlendetektiv.js" defer></script>
 </head>
@@ -29,23 +31,17 @@
                     data-language="de"
                     aria-label="Deutsch"
                     aria-pressed="true"
-                    class="active">
-                DE
-            </button>
+                    class="active">DE</button>
 
             <button type="button"
                     data-language="en"
                     aria-label="English"
-                    aria-pressed="false">
-                EN
-            </button>
+                    aria-pressed="false">EN</button>
 
             <button type="button"
                     data-language="uk"
                     aria-label="Українська"
-                    aria-pressed="false">
-                UA
-            </button>
+                    aria-pressed="false">UA</button>
 
         </div>
 
@@ -67,6 +63,154 @@
            data-text="back">
             ← Logik &amp; Rätsel
         </a>
+
+        <!-- SPIELREGELN -->
+
+        <details class="dw-rules">
+
+            <summary>
+                <span aria-hidden="true">📖</span>
+                <span data-text="rulesTitle">
+                    Spielregeln – So geht's
+                </span>
+            </summary>
+
+            <div class="dw-rules-content">
+
+                <p>
+                    <strong data-text="rulesGoalLabel">
+                        Dein Ziel:
+                    </strong>
+                    <span data-text="rulesGoal">
+                        Finde die geheime Zahl.
+                    </span>
+                </p>
+
+                <ol>
+                    <li data-text="rulesStep1">
+                        Lies den ersten Hinweis aufmerksam.
+                    </li>
+
+                    <li data-text="rulesStep2">
+                        Klicke auf Zahlen, die nicht zum
+                        Hinweis passen, um sie auszuschließen.
+                    </li>
+
+                    <li data-text="rulesStep3">
+                        Fordere weitere Hinweise an.
+                    </li>
+
+                    <li data-text="rulesStep4">
+                        Klicke auf die gesuchte Zahl.
+                        Wenn sie richtig ist, wird sie grün.
+                    </li>
+                </ol>
+
+                <div class="dw-rules-example">
+
+                    <div class="dw-rules-example-title"
+                         data-text="rulesExample">
+                        Beispiel – So denkt ein Zahlendetektiv
+                    </div>
+
+                    <p data-text="rulesExampleIntro">
+                        Wir betrachten sechs mögliche Zahlen.
+                    </p>
+
+                    <div class="dw-rules-number-row">
+                        <span class="dw-rules-number">11</span>
+                        <span class="dw-rules-number">12</span>
+                        <span class="dw-rules-number">13</span>
+                        <span class="dw-rules-number">14</span>
+                        <span class="dw-rules-number">15</span>
+                        <span class="dw-rules-number">16</span>
+                    </div>
+
+                    <p>
+                        <strong data-text="rulesClue1">
+                            1. Hinweis: Die Zahl ist gerade.
+                        </strong>
+                    </p>
+
+                    <div class="dw-rules-number-row">
+                        <span class="dw-rules-number is-excluded">11</span>
+                        <span class="dw-rules-number is-possible">12</span>
+                        <span class="dw-rules-number is-excluded">13</span>
+                        <span class="dw-rules-number is-possible">14</span>
+                        <span class="dw-rules-number is-excluded">15</span>
+                        <span class="dw-rules-number is-possible">16</span>
+                    </div>
+
+                    <p data-text="rulesExplanation1">
+                        Nur 12, 14 und 16 bleiben übrig.
+                    </p>
+
+                    <p>
+                        <strong data-text="rulesClue2">
+                            2. Hinweis: Die Zahl ist größer als 13.
+                        </strong>
+                    </p>
+
+                    <div class="dw-rules-number-row">
+                        <span class="dw-rules-number is-excluded">11</span>
+                        <span class="dw-rules-number is-excluded">12</span>
+                        <span class="dw-rules-number is-excluded">13</span>
+                        <span class="dw-rules-number is-possible">14</span>
+                        <span class="dw-rules-number is-excluded">15</span>
+                        <span class="dw-rules-number is-possible">16</span>
+                    </div>
+
+                    <p data-text="rulesExplanation2">
+                        Jetzt bleiben nur noch 14 und 16.
+                    </p>
+
+                    <p>
+                        <strong data-text="rulesClue3">
+                            3. Hinweis: Die Einerziffer ist 6.
+                        </strong>
+                    </p>
+
+                    <div class="dw-rules-number-row">
+                        <span class="dw-rules-number is-excluded">11</span>
+                        <span class="dw-rules-number is-excluded">12</span>
+                        <span class="dw-rules-number is-excluded">13</span>
+                        <span class="dw-rules-number is-excluded">14</span>
+                        <span class="dw-rules-number is-excluded">15</span>
+                        <span class="dw-rules-number is-possible">16</span>
+                    </div>
+
+                    <p style="color: #166534; font-weight: 700;"
+                       data-text="rulesExampleResult">
+                        ✓ Richtig! Die gesuchte Zahl ist 16.
+                    </p>
+
+                </div>
+
+                <div class="dw-rules-tip">
+
+                    <strong data-text="rulesTipLabel">
+                        💡 Tipp:
+                    </strong>
+
+                    <span data-text="rulesTip">
+                        Wenn du eine Zahl versehentlich
+                        ausgeschlossen hast, kannst du
+                        sie erneut anklicken.
+                    </span>
+
+                </div>
+
+                <div class="dw-rules-tip"
+                     data-text="rulesChallenge">
+                    Versuche, die Zahl durch logisches Denken
+                    zu finden, statt alle Zahlen anzuklicken.
+                </div>
+
+            </div>
+
+        </details>
+
+        <!-- EINSTELLUNGEN -->
 
         <div class="einstellungen">
 
@@ -129,6 +273,8 @@
             </div>
 
         </div>
+
+        <!-- SPIELBEREICH -->
 
         <div class="spielbereich">
 

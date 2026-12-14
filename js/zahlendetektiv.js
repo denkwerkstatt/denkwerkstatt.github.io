@@ -1,6 +1,6 @@
 
 // ========================================
-// ZAHLENDETEKTIV 2.0 – DENKWERKSTATT
+// ZAHLENDETEKTIV – DENKWERKSTATT
 // ========================================
 
 "use strict";
@@ -30,11 +30,42 @@ const texts = {
         resetNumbers: "Zahlen zurücksetzen",
         footer: "DenkWerkstatt – Mathematik und Informatik",
 
+        // Spielregeln
+
+        rulesTitle: "Spielregeln – So geht's",
+        rulesGoalLabel: "Dein Ziel:",
+        rulesGoal: "Finde die geheime Zahl.",
+
+        rulesStep1: "Lies den ersten Hinweis aufmerksam.",
+        rulesStep2: "Klicke auf Zahlen, die nicht zum Hinweis passen, um sie auszuschließen.",
+        rulesStep3: "Fordere weitere Hinweise an.",
+        rulesStep4: "Klicke auf die gesuchte Zahl. Wenn sie richtig ist, wird sie grün.",
+
+        rulesExample: "Beispiel – So denkt ein Zahlendetektiv",
+        rulesExampleIntro: "Wir betrachten sechs mögliche Zahlen.",
+
+        rulesClue1: "1. Hinweis: Die Zahl ist gerade.",
+        rulesExplanation1: "Nur 12, 14 und 16 bleiben übrig.",
+
+        rulesClue2: "2. Hinweis: Die Zahl ist größer als 13.",
+        rulesExplanation2: "Jetzt bleiben nur noch 14 und 16.",
+
+        rulesClue3: "3. Hinweis: Die Einerziffer ist 6.",
+        rulesExampleResult: "✓ Richtig! Die gesuchte Zahl ist 16.",
+
+        rulesTipLabel: "💡 Tipp:",
+        rulesTip: "Wenn du eine Zahl versehentlich ausgeschlossen hast, kannst du sie erneut anklicken.",
+        rulesChallenge: "Versuche, die Zahl durch logisches Denken zu finden, statt alle Zahlen anzuklicken.",
+
+        // Meldungen
+
         correct: "🎉 Richtig! Die gesuchte Zahl ist {n}.",
         solution: "Die gesuchte Zahl ist {n}.",
         allClues: "Alle Hinweise wurden angezeigt.",
         reset: "Die Zahlen wurden zurückgesetzt.",
         generationError: "Es konnte keine Aufgabe erstellt werden.",
+
+        // Hinweise
 
         even: "Meine Zahl ist gerade.",
         odd: "Meine Zahl ist ungerade.",
@@ -75,11 +106,42 @@ const texts = {
         resetNumbers: "Reset numbers",
         footer: "DenkWerkstatt – Mathematics and Computer Science",
 
+        // Game rules
+
+        rulesTitle: "Game rules – How to play",
+        rulesGoalLabel: "Your goal:",
+        rulesGoal: "Find the secret number.",
+
+        rulesStep1: "Read the first clue carefully.",
+        rulesStep2: "Click on numbers that do not match the clue to eliminate them.",
+        rulesStep3: "Ask for more clues.",
+        rulesStep4: "Click on the secret number. If it is correct, it will turn green.",
+
+        rulesExample: "Example – Think like a number detective",
+        rulesExampleIntro: "Let's look at six possible numbers.",
+
+        rulesClue1: "Clue 1: The number is even.",
+        rulesExplanation1: "Only 12, 14 and 16 remain.",
+
+        rulesClue2: "Clue 2: The number is greater than 13.",
+        rulesExplanation2: "Now only 14 and 16 remain.",
+
+        rulesClue3: "Clue 3: The units digit is 6.",
+        rulesExampleResult: "✓ Correct! The secret number is 16.",
+
+        rulesTipLabel: "💡 Tip:",
+        rulesTip: "If you eliminate a number by mistake, click it again to restore it.",
+        rulesChallenge: "Try to find the number by thinking logically instead of clicking every number.",
+
+        // Messages
+
         correct: "🎉 Correct! The number is {n}.",
         solution: "The number is {n}.",
         allClues: "All clues have been revealed.",
         reset: "The numbers have been reset.",
         generationError: "A puzzle could not be generated.",
+
+        // Clues
 
         even: "My number is even.",
         odd: "My number is odd.",
@@ -120,11 +182,42 @@ const texts = {
         resetNumbers: "Скинути числа",
         footer: "DenkWerkstatt – Математика та інформатика",
 
+        // Правила гри
+
+        rulesTitle: "Правила гри – Як грати",
+        rulesGoalLabel: "Твоя мета:",
+        rulesGoal: "Знайди загадане число.",
+
+        rulesStep1: "Уважно прочитай першу підказку.",
+        rulesStep2: " Натискай на числа, які не відповідають підказці, щоб виключити їх.",
+        rulesStep3: "Відкривай наступні підказки.",
+        rulesStep4: "Натисни на загадане число. Якщо відповідь правильна, число стане зеленим.",
+
+        rulesExample: "Приклад – Міркуй як числовий детектив",
+        rulesExampleIntro: "Розглянемо шість можливих чисел.",
+
+        rulesClue1: "1. Підказка: Число парне.",
+        rulesExplanation1: "Залишаються лише 12, 14 та 16.",
+
+        rulesClue2: "2. Підказка: Число більше за 13.",
+        rulesExplanation2: "Тепер залишаються лише 14 та 16.",
+
+        rulesClue3: "3. Підказка: Цифра одиниць — 6.",
+        rulesExampleResult: "✓ Правильно! Загадане число — 16.",
+
+        rulesTipLabel: "💡 Порада:",
+        rulesTip: "Якщо ти випадково виключив число, натисни на нього ще раз, щоб повернути його.",
+        rulesChallenge: "Спробуй знайти число за допомогою логічного мислення, а не натискаючи на всі числа.",
+
+        // Повідомлення
+
         correct: "🎉 Правильно! Шукане число — {n}.",
         solution: "Шукане число — {n}.",
         allClues: "Усі підказки відкрито.",
         reset: "Числа скинуто.",
         generationError: "Не вдалося створити завдання.",
+
+        // Підказки
 
         even: "Моє число парне.",
         odd: "Моє число непарне.",
@@ -410,7 +503,6 @@ function createCluePool(answer, max, level) {
     );
 
     // Größer und kleiner
-    // Keine Grenzen außerhalb des Zahlenraums
 
     for (
         let boundary = 1;
@@ -613,8 +705,7 @@ function createCluePool(answer, max, level) {
         }
     }
 
-    // Hinweise entfernen, die im gesamten
-    // Zahlenraum keine Zahl ausschließen.
+    // Nutzlose Hinweise entfernen
 
     const numbers = numberList(max);
 
@@ -654,8 +745,7 @@ function validatePuzzle(candidate, max) {
         const next =
             remaining.filter(clue.test);
 
-        // Der Hinweis muss mindestens
-        // eine weitere Zahl ausschließen.
+        // Jeder Hinweis muss Zahlen ausschließen.
 
         if (next.length >= remaining.length) {
             return false;
@@ -673,9 +763,6 @@ function validatePuzzle(candidate, max) {
         if (i < 3 && next.length < 2) {
             return false;
         }
-
-        // Genügend Zahlen für die
-        // verbleibenden Hinweise.
 
         if (next.length < 4 - i) {
             return false;
@@ -725,17 +812,12 @@ function findClueSequence(
 
     for (const clue of pool) {
 
-        // Keine Wiederholung derselben
-        // Hinweisfamilie.
-
         if (usedFamilies.has(clue.family)) {
             continue;
         }
 
         const filtered =
             candidates.filter(clue.test);
-
-        // Nutzlose Hinweise ablehnen.
 
         if (
             filtered.length === 0 ||
@@ -797,9 +879,6 @@ function findClueSequence(
 // ========================================
 
 function createFallback(max) {
-
-    // Auch die Reserveaufgabe erfüllt
-    // alle mathematischen Anforderungen.
 
     const answer = 12;
 
@@ -950,9 +1029,6 @@ function renderGrid() {
 
     const max = Number(elements.range.value);
 
-    // Kleine Zahlenräume: fünf Spalten.
-    // Zahlenraum bis 100: zehn Spalten.
-
     const columns = max <= 50 ? 5 : 10;
 
     elements.grid.style.gridTemplateColumns =
@@ -1038,9 +1114,6 @@ function selectNumber(number) {
         };
 
     } else {
-
-        // Falsche Zahlen können manuell
-        // ausgeschlossen und wieder aktiviert werden.
 
         if (excludedNumbers.has(number)) {
 
