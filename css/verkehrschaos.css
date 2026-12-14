@@ -269,7 +269,7 @@
 }
 
 .vehicle * {
-    pointer-events: none;
+    pointer-events: auto;
 }
 
 .vehicle.dragging {
