@@ -84,7 +84,7 @@ const categories = [
         title: "mathematics",
         description: "mathematicsDescription",
         color: "#16a34a",
-        games: []
+        games: typeof mathPages === "undefined" ? [] : mathPages.slice(0,9)
     },
     {
         id: "informatik",
@@ -186,7 +186,9 @@ function renderCategory() {
     const categoryId =
         filename.replace(".html", "");
 
-    const category = categories.find(
+    const category = categoryId === "kopfrechnen" && typeof mathPages !== "undefined"
+        ? {...mathPages[0], color:"#16a34a", games:mathPages.slice(9)}
+        : categories.find(
         item => item.id === categoryId
     );
 
@@ -239,7 +241,7 @@ function renderCategory() {
             game,
             category.color,
             game.url,
-            game.url ? "play" : "comingSoon"
+            game.url ? (categoryId === "mathematik" ? "explore" : "play") : "comingSoon"
         );
 
         container.appendChild(card);
