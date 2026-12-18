@@ -17,9 +17,8 @@ const words={
 for(const [k,v] of Object.entries(words)) ["de","en","uk"].forEach((l,i)=>translations[l][k]=v.split("|")[i]);
 const $=id=>document.getElementById(id),canvas=$("water"),ctx=canvas.getContext("2d"),
  W=canvas.width,H=canvas.height,frame=ctx.createImageData(W,H),pixels=new Uint32Array(frame.data.buffer);
-const inks=["dff4f4","153664","315fd0","049baf","27c5aa","ffc743","ff803e","ed4867","ba3682","764dbc","452f77","fbdbbc","fffdf3"];
+const {inks,palette}=waterFrames;
 const names=["Marineblau|Navy|Темно-синій","Blau|Blue|Синій","Türkis|Turquoise|Бірюзовий","Mint|Mint|М’ятний","Gelb|Yellow|Жовтий","Orange|Orange|Помаранчевий","Rot|Red|Червоний","Pink|Pink|Рожевий","Violett|Violet|Фіолетовий","Purpur|Purple|Пурпуровий","Pfirsich|Peach|Персиковий","Weiß|White|Білий"];
-const palette=new Uint32Array(Uint8Array.from(inks.flatMap(s=>s.match(/../g).map(x=>parseInt(x,16)).concat(255))).buffer);
 const sizes={drop:5,needle:4,comb:5,spin:6},past=[],future=[],key="dw-marbling-1";
 const scratch=new Uint8Array(W*H);
 let field=new Uint8Array(W*H),tool="drop",ink=7,gesture=null,animation=null,timer,failed=false;
@@ -181,5 +180,6 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(!restored)pattern(false);
  document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",refresh));
  draw();refresh();
+ setupRecorder(()=>field,()=>{stop();finish()});
 });
 })();

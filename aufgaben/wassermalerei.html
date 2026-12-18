@@ -12,7 +12,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <link rel="stylesheet" href="../css/categories.css">
-    <link rel="stylesheet" href="../css/wassermalerei.css">
+    <link rel="stylesheet" href="../css/wassermalerei.css?v=rec1">
 </head>
 
 <body class="dw-page">
@@ -62,6 +62,20 @@
   <button id="full">⛶ <span data-i18n="fullWater"></span></button>
   <button id="save">↓ PNG</button>
  </div>
+ <div class="recorder">
+  <select id="duration" aria-label="Timer"><option value="3">3 s</option><option value="5" selected>5 s</option><option value="10">10 s</option></select>
+  <button id="record"><span aria-hidden="true">●</span> <span id="recordText"></span></button>
+  <button hidden id="pauseRec"></button>
+  <button hidden id="stopRec" data-i18n="stopRec"></button>
+  <div id="clock"><span id="elapsed"></span><progress id="progress" value="0" max="60"></progress></div>
+  <div id="clipActions" hidden>
+   <button id="review"></button>
+   <button id="gifSave">↓ GIF</button>
+   <a id="gifLink" hidden download="Wassermalerei.gif" data-i18n="downloadGif"></a>
+   <button id="sendFilm" data-i18n="sendFilm"></button>
+  </div>
+ </div>
+ <div id="recStatus" role="status"></div>
  <div class="desk">
   <aside>
    <div id="tools">
@@ -73,7 +87,7 @@
    <div id="colors"></div>
    <label><span id="measure"></span> <output id="value"></output><input type="range" min="1" max="10" id="size"></label>
   </aside>
-  <div class="pool"><canvas width="800" height="500" id="water"></canvas></div>
+  <div class="pool"><canvas width="800" height="500" id="water"></canvas><canvas id="preview" width="800" height="500" hidden></canvas></div>
  </div>
  <p id="tip" role="status"></p>
 </section>
@@ -82,5 +96,8 @@
 <script src="../js/translations.js?v=water1"></script>
 <script src="../js/icon-source.js"></script>
 <script src="../js/language.js"></script>
-<script src="../js/wassermalerei.js"></script>
+<script src="../js/vendor/gifenc.js"></script>
+<script src="../js/waterframes.js"></script>
+<script src="../js/recorder.js"></script>
+<script src="../js/wassermalerei.js?v=rec1"></script>
 </body></html>

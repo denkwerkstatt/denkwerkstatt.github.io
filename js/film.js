@@ -142,6 +142,10 @@ function drawBase(f){
  layer.restore();
 }
 function paint(g,f){
+ if(f.water){
+  const w=g.canvas.width,h=g.canvas.height,fit=Math.min(w/800,h/500);
+  g.drawImage(waterFrames.render(f.water),(w-800*fit)/2,(h-500*fit)/2,800*fit,500*fit);
+ }
  drawBase(f);
  if(f.actor&&image){
   layer.save();transform(layer,f);
@@ -397,6 +401,7 @@ function validate(p){
  check(int(p.fps,1,24)&&typeof p.loop==="boolean"&&(p.png===null||typeof p.png==="string"));
  for(const f of p.frames){
   check(int(f.x,0,W)&&int(f.y,0,H)&&int(f.scale,10,160)&&int(f.angle,-180,180));
+  if(f.water!==undefined)waterFrames.decode(f.water);
   check(typeof f.actor==="boolean"&&(!f.actor||p.png)&&Array.isArray(f.lines));
   for(const s of f.lines){
    check(["pen","brush","erase","bucket",...shapes].includes(s.kind)&&int(s.width,1,60)&&int(s.ink,0,palette.length-1));
@@ -446,7 +451,7 @@ function install(p,img,example=false){
  filmstrip();sync();
 }
 function hasWork(){
- return !demo&&(project.frames.length>1||current().actor||current().lines.length);
+ return !demo&&(project.frames.length>1||current().water||current().actor||current().lines.length);
 }
 function error(e){
  notice=["Empty","Pending"].includes(e.message)?e.message:"Error";
@@ -613,6 +618,14 @@ document.addEventListener("DOMContentLoaded",async()=>{
   if(saved){validate(saved);install(saved,saved.png?await decode(saved.png):null)}
   else install(example(),null,true);
  }catch{install(example(),null,true);notice="Fail";sync()}
+ if(new URLSearchParams(location.search).get("from")==="water"){
+  try{
+   const frames=await readDraft("waterClip");
+   check(Array.isArray(frames)&&frames.length>0&&frames.length<=120);
+   await loadFilm({...empty(),fps:12,frames:frames.map(water=>({...frame(),water}))});
+   history.replaceState(null,"",location.pathname);
+  }catch(e){error(e)}
+ }
  if(new URLSearchParams(location.search).get("from")==="klecks"){
   try{
    const url=sessionStorage.getItem("dw-film-transfer");
