@@ -196,3 +196,10 @@ document.addEventListener("DOMContentLoaded",()=>{
  }catch{}
 });
 })();
+
+document.getElementById("animateArt").onclick=()=>{
+    try{
+        sessionStorage.setItem("dw-film-transfer",document.getElementById("sheet").toDataURL("image/png"));
+        location.href="trickfilmstudio.html?from=klecks";
+    }catch{alert(translations[document.documentElement.lang].artError)}
+};

@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trickfilmstudio · DenkWerkstatt</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <link rel="stylesheet" href="../css/categories.css">
+    <link rel="stylesheet" href="../css/film.css?v=3">
+</head>
+
+<body class="dw-page">
+
+    <header class="dw-header dw-category-header">
+
+        <div class="language-switcher">
+
+            <button type="button"
+                    data-language="de"
+                    aria-label="Deutsch"
+                    aria-pressed="true"
+                    class="active">
+                DE
+            </button>
+
+            <button type="button"
+                    data-language="en"
+                    aria-label="English"
+                    aria-pressed="false">
+                EN
+            </button>
+
+            <button type="button"
+                    data-language="uk"
+                    aria-label="Українська"
+                    aria-pressed="false">
+                UA
+            </button>
+
+        </div>
+
+        <h1><img class="dw-symbol" src="../icons/clapper.svg" alt=""> <span data-i18n="filmTitle"></span></h1>
+        <p data-i18n="filmDesc"></p>
+    </header>
+<main>
+ <nav>
+  <a class="dw-back" href="../kategorien/kreativ.html">← <span data-i18n="creative"></span></a>
+  <details><summary data-i18n="fHelp"></summary><p data-i18n="fHow"></p></details>
+ </nav>
+ <section id="editor">
+  <div class="top">
+   <div class="row">
+    <button id="fresh" data-i18n="fNew"></button>
+    <button id="open" data-i18n="fOpen"></button>
+    <button hidden id="previous" data-i18n="fPrevious"></button>
+    <button id="save" aria-haspopup="dialog" aria-controls="formats">↓ <span data-i18n="fSave"></span></button>
+    <input type="file" id="file" accept=".json,application/json,image/png" hidden>
+   </div>
+   <small id="notice" role="status"></small>
+   <div class="row">
+    <button id="undo">↶ <span data-i18n="fUndo"></span></button>
+    <button id="redo">↷ <span data-i18n="fRedo"></span></button>
+    <button id="full">⛶ <span data-i18n="fFull"></span></button>
+   </div>
+  </div>
+  <dialog id="formats" aria-labelledby="formatTitle">
+   <h2 id="formatTitle" data-i18n="fFormat"></h2>
+   <div id="options">
+    <button id="json"><b>JSON</b><span data-i18n="fProject"></span></button>
+    <button id="gif"><b>GIF</b><span data-i18n="fMovie"></span></button>
+   </div>
+   <p id="exportInfo" role="status"></p>
+   <img id="gifPreview" alt="" hidden>
+   <a id="downloadAgain" hidden data-i18n="fAgain"></a>
+   <button id="shareGif" type="button" hidden data-i18n="fShare"></button>
+   <a id="openGif" target="_blank" rel="noopener" hidden data-i18n="fOpenGif"></a>
+   <small id="alternative" role="status" hidden data-i18n="fAlternative"></small>
+   <button id="dismiss" data-i18n="fClose"></button>
+  </dialog>
+  <div class="desk">
+   <aside>
+    <div class="tools">
+     <button data-tool="pen"><img class="dw-symbol" src="../icons/pencil.svg" alt=""> <span data-i18n="fPen"></span></button>
+     <button data-tool="brush"><img class="dw-symbol" src="../icons/brush.svg" alt=""> <span data-i18n="fBrush"></span></button>
+     <button data-tool="erase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14 14 3l7 7-11 11H9zM8 9l7 7M9 21h13"/></svg> <span data-i18n="fErase"></span></button>
+     <button data-tool="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20m-10-10v20M8 6l4-4 4 4m2 2 4 4-4 4m-2 2-4 4-4-4m-2-2-4-4 4-4"/></svg> <span data-i18n="fMove"></span></button>
+    </div>
+    <div id="paint">
+     <div id="palette"></div>
+     <label><span data-i18n="fSize"></span><input id="size" type="range" min="1" max="60" value="6"></label>
+    </div>
+    <div id="transform" hidden>
+     <label><span data-i18n="fScale"></span><input id="scale" type="range" min="10" max="160"></label>
+     <label><span data-i18n="fAngle"></span><input id="angle" type="range" min="-180" max="180"></label>
+     <button id="center" data-i18n="fCenter"></button>
+    </div>
+    <div class="ghost">
+     <label><input id="ghost" type="checkbox" checked> <span data-i18n="fGhost"></span></label>
+     <input id="opacity" aria-label="%" type="range" min="5" max="80" value="25">
+    </div>
+   </aside>
+   <div class="paper"><canvas width="960" height="540" id="stage"></canvas></div>
+  </div>
+  <div class="transport">
+   <div class="row">
+    <button id="play"></button>
+    <button id="loop">↻ <span data-i18n="fLoop"></span></button>
+    <label class="speed"><input type="range" id="fps" min="1" max="24" value="6"><output id="rate"></output></label>
+   </div>
+   <strong id="counter"></strong>
+  </div>
+  <div id="strip"></div>
+  <div class="actions">
+   <button id="plus">＋ <span data-i18n="fAdd"></span></button>
+   <button id="dup">⧉ <span data-i18n="fCopy"></span></button>
+   <button id="left">← <span data-i18n="fLeft"></span></button>
+   <button id="right"><span data-i18n="fRight"></span> →</button>
+   <button id="del" data-i18n="fDelete"></button>
+  </div>
+ </section>
+ <a class="toArt" href="kleckskunst.html">🎨 <span data-i18n="blot"></span> →</a>
+</main>
+<script src="../js/translations.js"></script>
+<script src="../js/icon-source.js"></script>
+<script src="../js/language.js"></script>
+<script src="../js/vendor/gifenc.js"></script>
+<script src="../js/film.js?v=3"></script>
+</body></html>

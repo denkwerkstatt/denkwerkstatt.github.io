@@ -54,3 +54,4 @@ canvas{display:block;touch-action:none;width:100%;max-width:calc((100vh - 315px)
 .paper{grid-template-columns:minmax(0,1fr)}
 .paper canvas{grid-area:1/1}
 .flap{clip-path:inset(0 0 0 50%);pointer-events:none;transform-origin:center;box-shadow:none}
+#studio #animateArt{background:#ffde83;color:#483012}
