@@ -99,3 +99,41 @@ function scenario(kind,changed=false){
     return kind==="weight"?scenario("weight"):{mode:"pairs",capacity:2,driver:true,
         items:people([0,0,0,0]),conflicts:[3,6,12]};
 }
+
+// Keep the challenge stable across new rounds, including the fallback puzzles.
+function levelPuzzle(mode,level,randomize){
+    const count={easy:3,medium:4,hard:6}[level];
+    const sample=(values,limit)=>({
+        mode,capacity:2,limit,
+        items:values.map((value,i)=>({type:"person"+i,value}))
+    });
+    if(mode==="bridge"){
+        const presets={easy:[1,2,5],medium:[1,2,5,10],hard:[1,3,6,9,13,16]};
+        if(!randomize)return sample(presets[level]);
+        const max={easy:6,medium:10,hard:18}[level];
+        const times=shuffled(Array.from({length:max},(_,i)=>i+1)).slice(0,count);
+        return sample(times.sort((a,b)=>a-b));
+    }
+    const presets={
+        easy:sample([70,40,30],100),
+        medium:sample([80,70,40,30],100),
+        hard:sample([90,85,75,60,35,25],110)
+    };
+    if(!randomize)return presets[level];
+    const pick=list=>list[Math.floor(Math.random()*list.length)];
+    const step=level==="easy"?10:5;
+    const limits=level==="easy"?[80,90,100]:[90,95,100,105,110,115,120];
+    for(let attempt=0;attempt<60;attempt++){
+        const limit=pick(limits);
+        const weights=Array.from({length:count},()=>20+step*Math.floor(Math.random()*(1+(Math.min(95,limit)-20)/step)));
+        const sorted=weights.slice().sort((a,b)=>b-a);
+        if(sorted[0]+sorted[1]<=limit)continue;
+        const puzzle=sample(weights,limit);
+        const solution=crossing(puzzle).solve();
+        if(!solution)continue;
+        if(level==="easy"&&solution.cost!==3)continue;
+        if(level==="hard"&&solution.cost<11)continue;
+        return puzzle;
+    }
+    return presets[level];
+}

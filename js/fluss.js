@@ -1,4 +1,8 @@
 words({
+    difficulty:["Schwierigkeit","Difficulty","Складність"],
+    easy:["Leicht · 3","Easy · 3","Легко · 3"],
+    medium:["Mittel · 4","Medium · 4","Середньо · 4"],
+    hard:["Schwer · 6","Hard · 6","Складно · 6"],
     scenario:["Szenario","Scenario","Сценарій"],
     classic:["Wolf, Ziege und Kohl","Wolf, goat and cabbage","Вовк, коза й капуста"],
     two:["2 Wölfe und 2 Ziegen","2 wolves and 2 goats","2 вовки та 2 кози"],
@@ -43,14 +47,20 @@ function nameOf(i){
 function timed(){return config.mode==="bridge"}
 function strict(){return timed()||$("pro").checked}
 function amount(value){return value+(timed()?" "+t("minute"):"")}
+const levels={weight:"easy",bridge:"easy"};
 function start(change=true){
     stopDemo();
     const kind=$("scenario").value;
+    const adjustable=Object.prototype.hasOwnProperty.call(levels,kind);
+    $("levelControl").hidden=!adjustable;
+    if(adjustable)$("level").value=levels[kind];
     const options=["weight","bridge","pairs"];
     const previous=JSON.stringify(config);
     for(let i=0;i<8;i++){
         const mode=kind==="random"?options[Math.floor(Math.random()*options.length)]:kind;
-        config=scenario(mode,kind==="random"||change);
+        config=adjustable
+            ? levelPuzzle(kind,levels[kind],change)
+            : scenario(mode,kind==="random"||change);
         if(previous!==JSON.stringify(config)||!["weight","bridge","random"].includes(kind))break;
     }
     engine=crossing(config);
@@ -159,6 +169,10 @@ function render(){
     if(info==="take")message(info," · "+arrow+passengers(engine.solve(state).path[0].mask));
     else message(info,info==="capacity"?" · "+config.capacity:"");
 }
+$("level").onchange=()=>{
+    levels[$("scenario").value]=$("level").value;
+    start(false);
+};
 $("scenario").onchange=()=>start(false);
 $("pro").onchange=reset;
 $("go").onclick=go;
