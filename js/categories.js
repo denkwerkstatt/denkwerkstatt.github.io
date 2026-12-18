@@ -48,6 +48,12 @@ const categories = [
                 "title": "lichter",
                 "description": "lichterDescription",
                 "url": "../aufgaben/lichter.html"
+            },
+            {
+                "icon": "🛶",
+                "title": "fluss",
+                "description": "flussDescription",
+                "url": "../aufgaben/fluss.html"
             }
         ]
     },

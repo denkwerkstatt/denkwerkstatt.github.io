@@ -43,6 +43,9 @@ const translations = {
         lichter: "Lichter aus!",
         lichterDescription: "Schalte mit möglichst wenigen Zügen alle Lampen aus.",
 
+        fluss: "Flussüberquerung",
+        flussDescription: "Bring Wolf, Ziege und Kohl sicher ans andere Ufer.",
+
         trafficJam: "Verkehrschaos",
         trafficJamDescription: "Verschiebe die Fahrzeuge und befreie das rote Auto!",
 
@@ -98,6 +101,9 @@ const translations = {
         lichter: "Lights Out!",
         lichterDescription: "Switch off every light in as few moves as possible.",
 
+        fluss: "River Crossing",
+        flussDescription: "Get the wolf, goat and cabbage safely across.",
+
         trafficJam: "Traffic Jam",
         trafficJamDescription: "Move the vehicles and free the red car!",
 
@@ -152,6 +158,9 @@ const translations = {
 
         lichter: "Вимкни світло!",
         lichterDescription: "Загаси всі лампочки за якомога менше ходів.",
+
+        fluss: "Переправа через річку",
+        flussDescription: "Перевези вовка, козу й капусту на інший берег.",
 
         trafficJam: "Транспортний затор",
         trafficJamDescription: "Переміщуй автомобілі та звільни шлях для червоної машини!",
