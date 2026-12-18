@@ -1,10 +1,10 @@
-const iconFolder = new URL("../icons/", document.currentScript.src);
+
 function cardIcon(name) {
     const img = document.createElement("img");
     img.alt = "";
-    img.src = new URL(name + ".svg", iconFolder).href;
+    window.setDWIcon(img, name);
     img.width = img.height = 42;
-    img.style.cssText = "width:1em;height:1em;vertical-align:middle";
+    img.style.cssText = "width:1.16em;height:1.16em;vertical-align:middle";
     return img;
 }
 

@@ -1,7 +1,7 @@
-// SVG equivalents for inline game symbols and translated strings.
+// Local image equivalents for inline game symbols and translated strings.
 (() => {
     "use strict";
-    const folder = new URL("../icons/", document.currentScript.src);
+
     const files = {
         "🧩": "puzzle",
         "🔎": "search",
@@ -90,7 +90,7 @@
             const img = document.createElement("img");
             img.className = "dw-symbol";
             img.alt = "";
-            img.src = new URL(files[part] + ".svg", folder).href;
+            window.setDWIcon(img, files[part]);
             fragment.appendChild(img);
         });
         el.replaceChild(fragment, node);

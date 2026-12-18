@@ -24,3 +24,5 @@
 #game #clues button{white-space:pre-line}
 #matrix td button:disabled{opacity:1}
 #matrix td .no:disabled{color:#657995;background:#e6edf6}
+#matrix th[scope=col] img.dw-symbol{width:1.32em;height:1.32em}
+#choices img.dw-symbol,#clues img.dw-symbol{width:1.38em;height:1.38em;vertical-align:-.31em}
