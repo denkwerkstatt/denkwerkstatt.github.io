@@ -1,0 +1,16 @@
+#brief{max-width:680px;margin:12px auto;line-height:1.45}
+.river{display:grid;grid-template-columns:38% 24% 38%;background:#c9e8ba;border-radius:20px;overflow:hidden;margin:12px auto;max-width:740px}
+#left,#right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;padding:7px;gap:6px;min-height:230px}
+#game .cargo{display:grid;place-items:center;gap:2px;font:bold clamp(12px,2vw,16px) Arial;padding:7px 0;color:#204633;background:#ffffffdf;box-shadow:0 3px 0 #92bc80;overflow-wrap:anywhere}
+#game .cargo:disabled{opacity:1;background:transparent;box-shadow:none}
+#game .cargo[aria-pressed=true]{background:#fff0af;box-shadow:inset 0 0 0 3px #d98b0a}
+.cargo span{font-size:clamp(26px,5vw,41px)}
+#water{background:repeating-radial-gradient(ellipse at 50% 0,#ffffff26 0 1px,transparent 2px 18px) 0 0/54px 27px,#73cde8;border-inline:4px solid #f5dc9a;display:flex;align-items:center}
+#boat{width:50%;font-size:clamp(23px,6vw,52px);transition:transform .4s}
+#boat.across{transform:translateX(100%)}
+.bridge #water{background:linear-gradient(#1b3153 38%,#e0b988 38% 40%,#865435 40% 60%,#e0b988 60% 62%,#1b3153 62%)}
+#game #go{background:#166a58;color:white}
+#scenario{max-width:100%}
+#load{font-weight:bold}
+@media(max-width:520px){.river{grid-template-columns:40% 20% 40%}#left,#right{padding:4px;gap:4px}#game .cargo{font-size:11px}#water{border:0}#boat{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#boat{transition:none}}
