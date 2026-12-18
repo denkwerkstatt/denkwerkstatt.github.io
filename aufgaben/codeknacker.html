@@ -13,6 +13,7 @@
 
     <link rel="stylesheet" href="../css/categories.css">
     <link rel="stylesheet" href="../css/codeknacker.css">
+    <link rel="stylesheet" href="../css/spielregeln.css">
 </head>
 
 <body class="dw-page">
@@ -58,6 +59,31 @@
         </a>
 
         <section id="game" class="code-game">
+
+            <details class="dw-rules">
+                <summary>
+                    <span aria-hidden="true">📖</span>
+                    <span data-text="rulesTitle">Spielregeln – So geht’s</span>
+                </summary>
+                <div class="dw-rules-content">
+                    <ol>
+                        <li><span data-text="rulesGoal">Knacke den geheimen Code! Tippe auf 3, 4 oder 5 verschiedene Ziffern, bis alle Felder gefüllt sind.</span></li>
+                        <li><span data-text="rulesCheck">Tippe auf „Code überprüfen“. Vergleiche deine Versuche und probiere es erneut.</span></li>
+                    </ol>
+                    <p><span data-text="rulesClassic">Klassisch: Du siehst, wie viele Ziffern am richtigen Platz stehen.</span></p>
+                    <p><span data-text="rulesExtended">Erweitert: Du siehst zusätzlich, wie viele Ziffern am falschen Platz stehen und wie viele im Code fehlen.</span></p>
+                    <p><span data-text="rulesCounts">Die Punkte verraten nur die Anzahl. Welche Ziffern gemeint sind, findest du selbst heraus!</span></p>
+                    <div class="dw-rules-example">
+                        <div class="dw-rules-example-title"><span data-text="rulesExample">Beispiel im erweiterten Modus</span></div>
+                        <p><span data-text="secretCode">Geheimer Code</span> <strong>3752</strong></p>
+                        <p><span data-text="yourCode">Deine Kombination</span> <strong>3729</strong></p>
+                        <p><span class="result-dot exact" aria-hidden="true"></span> <span data-text="rulesExact">2 am richtigen Platz (3 und 7)</span></p>
+                        <p><span class="result-dot misplaced" aria-hidden="true"></span> <span data-text="rulesMisplaced">1 am falschen Platz (2 gehört ans Ende)</span></p>
+                        <p><span class="result-dot absent" aria-hidden="true"></span> <span data-text="rulesAbsent">1 nicht im Code (9)</span></p>
+                    </div>
+                    <p class="dw-rules-tip"><span data-text="rulesTip">Tipp: Wähle „Ziffern ausschließen“ und tippe auf eine Ziffer, um sie zu streichen. Tippe erneut, um sie zurückzuholen. Wähle dann „Ziffern eingeben“.</span></p>
+                </div>
+            </details>
 
             <!-- Einstellungen -->
 
