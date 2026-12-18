@@ -37,6 +37,9 @@ const translations = {
         patternBreaker: "Muster-Knacker",
         patternBreakerDescription: "Entdecke Muster, erkenne Regeln und setze Folgen fort!",
 
+        sudoku: "Sudoku",
+        sudokuDescription: "Eine Reihe, eine Spalte, ein Block – jedes Zeichen nur einmal!",
+
         trafficJam: "Verkehrschaos",
         trafficJamDescription: "Verschiebe die Fahrzeuge und befreie das rote Auto!",
 
@@ -86,6 +89,9 @@ const translations = {
         logicPuzzles: "Logic Puzzles",
         logicPuzzlesDescription: "Solve puzzles and think logically.",
 
+        sudoku: "Sudoku",
+        sudokuDescription: "Use each symbol once per row, column and box!",
+
         trafficJam: "Traffic Jam",
         trafficJamDescription: "Move the vehicles and free the red car!",
 
@@ -134,6 +140,9 @@ const translations = {
 
         logicPuzzles: "Логічні задачі",
         logicPuzzlesDescription: "Розв’язуй головоломки та мисли логічно.",
+
+        sudoku: "Судоку",
+        sudokuDescription: "Кожен знак лише раз у рядку, стовпчику й блоці!",
 
         trafficJam: "Транспортний затор",
         trafficJamDescription: "Переміщуй автомобілі та звільни шлях для червоної машини!",
