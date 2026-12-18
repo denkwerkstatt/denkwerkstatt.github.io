@@ -37,14 +37,14 @@ const translations = {
         patternBreaker: "Muster-Knacker",
         patternBreakerDescription: "Entdecke Muster, erkenne Regeln und setze Folgen fort!",
 
-        sudoku: "Mini-Sudoku",
+        sudoku: "Sudoku",
         sudokuDescription: "Eine Reihe, eine Spalte, ein Block – jedes Zeichen nur einmal!",
 
         lichter: "Lichter aus!",
         lichterDescription: "Schalte mit möglichst wenigen Zügen alle Lampen aus.",
 
         fluss: "Flussüberquerung",
-        flussDescription: "Bring Wolf, Ziege und Kohl sicher ans andere Ufer.",
+        flussDescription: "Bring alle sicher ans andere Ufer!",
 
         trafficJam: "Verkehrschaos",
         trafficJamDescription: "Verschiebe die Fahrzeuge und befreie das rote Auto!",
@@ -95,14 +95,14 @@ const translations = {
         logicPuzzles: "Logic Puzzles",
         logicPuzzlesDescription: "Solve puzzles and think logically.",
 
-        sudoku: "Mini Sudoku",
+        sudoku: "Sudoku",
         sudokuDescription: "Use each symbol once per row, column and box!",
 
         lichter: "Lights Out!",
         lichterDescription: "Switch off every light in as few moves as possible.",
 
         fluss: "River Crossing",
-        flussDescription: "Get the wolf, goat and cabbage safely across.",
+        flussDescription: "Get everyone safely across!",
 
         trafficJam: "Traffic Jam",
         trafficJamDescription: "Move the vehicles and free the red car!",
@@ -153,14 +153,14 @@ const translations = {
         logicPuzzles: "Логічні задачі",
         logicPuzzlesDescription: "Розв’язуй головоломки та мисли логічно.",
 
-        sudoku: "Мінісудоку",
+        sudoku: "Судоку",
         sudokuDescription: "Кожен знак лише раз у рядку, стовпчику й блоці!",
 
         lichter: "Вимкни світло!",
         lichterDescription: "Загаси всі лампочки за якомога менше ходів.",
 
         fluss: "Переправа через річку",
-        flussDescription: "Перевези вовка, козу й капусту на інший берег.",
+        flussDescription: "Переправ усіх безпечно на інший берег!",
 
         trafficJam: "Транспортний затор",
         trafficJamDescription: "Переміщуй автомобілі та звільни шлях для червоної машини!",

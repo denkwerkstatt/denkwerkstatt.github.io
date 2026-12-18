@@ -5,3 +5,7 @@
 #board .wrong{background:#ffdfdf;color:#ab2035;text-decoration:underline}
 #keys button{font-size:21px;min-width:42px}
 #keys{max-width:510px}
+#board{container-type:inline-size}
+#board button{display:grid;place-items:center;line-height:1}
+#board.large{width:min(100%,max(60vh,320px),560px)}
+#board.large button{font-size:min(5.8vw,3.4vh,32px);font-size:6.1cqi;font-weight:600;line-height:1;font-family:Arial,sans-serif}
