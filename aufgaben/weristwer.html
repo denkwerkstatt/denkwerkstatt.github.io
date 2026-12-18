@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="../css/spielregeln.css">
   <link rel="stylesheet" href="../css/logic-board.css">
   <link rel="stylesheet" href="../css/weristwer.css">
+    <link rel="stylesheet" href="../css/icons.css">
+    <script defer src="../js/icons.js"></script>
 </head>
 <body class="dw-page">
 <header class="dw-header">
@@ -17,7 +19,7 @@
     <button data-language="en">EN</button>
     <button data-language="uk">UA</button>
   </div>
-  <h1>🕵️ <span data-i18n="weristwer"></span></h1>
+  <h1><img class="dw-symbol" src="../icons/detective.svg" alt=""> <span data-i18n="weristwer"></span></h1>
   <p data-i18n="weristwerDescription"></p>
 </header>
 <main>
@@ -32,7 +34,7 @@
         <option value="3" data-i18n="easy"></option><option value="4" data-i18n="medium"></option>
         <option value="5" data-i18n="hard"></option><option value="6" data-i18n="expert"></option>
       </select></label>
-      <select id="theme" aria-label="🐾 / 🍎 / ⚽ / 🎒 / 🌍 / 🏠"><option value="0" data-i18n="topic0"></option><option value="1" data-i18n="topic1"></option><option value="2" data-i18n="topic2"></option><option value="3" data-i18n="topic3"></option><option value="4" data-i18n="topic4"></option><option value="5" data-i18n="topic5"></option></select>
+      <select id="theme" aria-label="Thema / Topic / Тема"><option value="0" data-i18n="topic0"></option><option value="1" data-i18n="topic1"></option><option value="2" data-i18n="topic2"></option><option value="3" data-i18n="topic3"></option><option value="4" data-i18n="topic4"></option><option value="5" data-i18n="topic5"></option></select>
       <button id="full" data-i18n="full"></button>
     </div>
     <div class="story">

@@ -1,68 +1,77 @@
+const iconFolder = new URL("../icons/", document.currentScript.src);
+function cardIcon(name) {
+    const img = document.createElement("img");
+    img.alt = "";
+    img.src = new URL(name + ".svg", iconFolder).href;
+    img.width = img.height = 42;
+    img.style.cssText = "width:1em;height:1em;vertical-align:middle";
+    return img;
+}
 
 const categories = [
     {
         id: "logik",
-        icon: "🧩",
+        icon: "puzzle",
         title: "logic",
         description: "logicDescription",
         color: "#6366f1",
         games: [
             {
-                icon: "🔎",
+                icon: "search",
                 title: "numberDetective",
                 description: "numberDetectiveDescription",
                 url: "../aufgaben/zahlendetektiv.html"
             },
             {
-                icon: "🔥",
+                icon: "fire",
                 title: "matchsticks",
                 description: "matchsticksDescription",
                 url: "../aufgaben/streichholzraetsel.html"
             },
             {
-                icon: "🔐",
+                icon: "lock",
                 title: "codeBreaker",
                 description: "codeBreakerDescription",
                 url: "../aufgaben/codeknacker.html"
             },
             {
-                icon: "🧩",
+                icon: "puzzle",
                 title: "patternBreaker",
                 description: "patternBreakerDescription",
                 url: "../aufgaben/musterknacker.html"
             },
             {
-                icon: "🚗",
+                icon: "car",
                 title: "trafficJam",
                 description: "trafficJamDescription",
                 url: "../aufgaben/verkehrschaos.html"
             },
             {
-                "icon": "🔢",
+                "icon": "digits",
                 "title": "sudoku",
                 "description": "sudokuDescription",
                 "url": "../aufgaben/sudoku.html"
             },
             {
-                "icon": "💡",
+                "icon": "bulb",
                 "title": "lichter",
                 "description": "lichterDescription",
                 "url": "../aufgaben/lichter.html"
             },
             {
-                "icon": "🛶",
+                "icon": "canoe",
                 "title": "fluss",
                 "description": "flussDescription",
                 "url": "../aufgaben/fluss.html"
             },
             {
-                icon: "🎨",
+                icon: "palette",
                 title: "nonogramm",
                 description: "nonogrammDescription",
                 url: "../aufgaben/nonogramm.html"
             },
             {
-                icon: "🕵️",
+                icon: "detective",
                 title: "weristwer",
                 description: "weristwerDescription",
                 url: "../aufgaben/weristwer.html"
@@ -71,7 +80,7 @@ const categories = [
     },
     {
         id: "mathematik",
-        icon: "🔢",
+        icon: "digits",
         title: "mathematics",
         description: "mathematicsDescription",
         color: "#16a34a",
@@ -79,7 +88,7 @@ const categories = [
     },
     {
         id: "informatik",
-        icon: "💻",
+        icon: "computer",
         title: "computerScience",
         description: "computerScienceDescription",
         color: "#9333ea",
@@ -87,7 +96,7 @@ const categories = [
     },
     {
         id: "brainbreaks",
-        icon: "⚡",
+        icon: "lightning",
         title: "brainBreaks",
         description: "brainBreaksDescription",
         color: "#ea9800",
@@ -95,7 +104,7 @@ const categories = [
     },
     {
         id: "kreativ",
-        icon: "🎨",
+        icon: "palette",
         title: "creative",
         description: "creativeDescription",
         color: "#db2777",
@@ -103,7 +112,7 @@ const categories = [
     },
     {
         id: "forschen",
-        icon: "🔬",
+        icon: "microscope",
         title: "science",
         description: "scienceDescription",
         color: "#0891b2",
@@ -127,7 +136,7 @@ function createCard(item, color, url, action) {
     card.style.setProperty("--card-color", color);
 
     card.innerHTML = `
-        <div class="dw-icon">${item.icon}</div>
+        <div class="dw-icon"></div>
 
         <h2 data-i18n="${item.title}">
             ${translations.de[item.title]}
@@ -143,6 +152,7 @@ function createCard(item, color, url, action) {
         </span>
     `;
 
+    card.querySelector(".dw-icon").appendChild(cardIcon(item.icon));
     return card;
 }
 
@@ -198,7 +208,7 @@ function renderCategory() {
     description.textContent =
         translations.de[category.description];
 
-    icon.textContent = category.icon;
+    icon.appendChild(cardIcon(category.icon));
 
     document.body.style.setProperty(
         "--category-color",
@@ -208,7 +218,7 @@ function renderCategory() {
     if (category.games.length === 0) {
         container.innerHTML = `
             <div class="dw-empty">
-                <div class="dw-empty-icon">🚧</div>
+                <div class="dw-empty-icon"></div>
 
                 <h2 data-i18n="comingSoon">
                     Demnächst
@@ -220,6 +230,7 @@ function renderCategory() {
             </div>
         `;
 
+        container.querySelector(".dw-empty-icon").appendChild(cardIcon("construction"));
         return;
     }
 

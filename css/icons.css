@@ -1,0 +1,16 @@
+img.dw-symbol {
+    display:inline-block;
+    width:1.12em;
+    height:1.12em;
+    vertical-align:-0.18em;
+    object-fit:contain;
+    pointer-events:none;
+    user-select:none;
+    flex:none;
+}
+#boat img.dw-symbol, .cargo img.dw-symbol {
+    width:1em;
+    height:1em;
+}
+#matrix img.dw-symbol { max-width:100%; }
+#fullscreen img.dw-symbol, #full img.dw-symbol {filter:drop-shadow(0 0 1px white)}
