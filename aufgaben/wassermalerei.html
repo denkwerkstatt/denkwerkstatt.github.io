@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Wassermalerei · DenkWerkstatt</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <link rel="stylesheet" href="../css/categories.css">
+    <link rel="stylesheet" href="../css/wassermalerei.css">
+</head>
+
+<body class="dw-page">
+
+    <header class="dw-header dw-category-header">
+
+        <div class="language-switcher">
+
+            <button type="button"
+                    data-language="de"
+                    aria-label="Deutsch"
+                    aria-pressed="true"
+                    class="active">
+                DE
+            </button>
+
+            <button type="button"
+                    data-language="en"
+                    aria-label="English"
+                    aria-pressed="false">
+                EN
+            </button>
+
+            <button type="button"
+                    data-language="uk"
+                    aria-label="Українська"
+                    aria-pressed="false">
+                UA
+            </button>
+
+        </div>
+
+        <h1><img class="dw-symbol" src="../icons/palette.svg" alt=""> <span data-i18n="waterTitle"></span></h1>
+        <p data-i18n="waterDesc"></p>
+    </header>
+    <main>
+        <nav>
+            <a class="dw-back" href="../kategorien/kreativ.html">← <span data-i18n="creative"></span></a>
+            <details><summary data-i18n="guide"></summary><p data-i18n="instructions"></p></details>
+        </nav>
+        <section id="studio">
+ <div class="bar">
+  <button id="empty" data-i18n="clearWater"></button>
+  <button id="surprise" data-i18n="randomWater"></button>
+  <button id="undo">↶ <span data-i18n="backWater"></span></button>
+  <button id="redo">↷ <span data-i18n="forwardWater"></span></button>
+  <button id="full">⛶ <span data-i18n="fullWater"></span></button>
+  <button id="save">↓ PNG</button>
+ </div>
+ <div class="desk">
+  <aside>
+   <div id="tools">
+    <button data-tool="drop"><svg viewBox="0 0 24 24"><path d="M12 2C8 8 5 10 5 15a7 7 0 0 0 14 0c0-5-3-7-7-13ZM9 15q0 3 3 3"/></svg><span data-i18n="drop"></span></button>
+    <button data-tool="needle"><svg viewBox="0 0 24 24"><path d="M2 22 15 5Q21 0 22 3Q23 5 19 8ZM17 7l2-2"/></svg><span data-i18n="needle"></span></button>
+    <button data-tool="comb"><svg viewBox="0 0 24 24"><path d="M2 18V6h20v12M2 10h20M6 10v8M10 10v8M14 10v8M18 10v8"/></svg><span data-i18n="comb"></span></button>
+    <button data-tool="spin"><svg viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 0-9 8c10 0 10-14 1-14-7 0-7 10-1 10 5 0 4-6 1-6q-2 0-1 2"/></svg><span data-i18n="spin"></span></button>
+   </div>
+   <div id="colors"></div>
+   <label><span id="measure"></span> <output id="value"></output><input type="range" min="1" max="10" id="size"></label>
+  </aside>
+  <div class="pool"><canvas width="800" height="500" id="water"></canvas></div>
+ </div>
+ <p id="tip" role="status"></p>
+</section>
+</main>
+<footer class="dw-footer" data-i18n="footer"></footer>
+<script src="../js/translations.js?v=water1"></script>
+<script src="../js/icon-source.js"></script>
+<script src="../js/language.js"></script>
+<script src="../js/wassermalerei.js"></script>
+</body></html>

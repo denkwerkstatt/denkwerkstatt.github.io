@@ -109,7 +109,8 @@ const categories = [
         description: "creativeDescription",
         color: "#db2777",
         games: [{icon:"brush",title:"blot",description:"blotDesc",url:"../aufgaben/kleckskunst.html"},
-            {icon:"clapper",title:"filmTitle",description:"filmDesc",url:"../aufgaben/trickfilmstudio.html"}]
+            {icon:"clapper",title:"filmTitle",description:"filmDesc",url:"../aufgaben/trickfilmstudio.html"},
+            {icon:"palette",title:"waterTitle",description:"waterDesc",url:"../aufgaben/wassermalerei.html"}]
     },
     {
         id: "forschen",
