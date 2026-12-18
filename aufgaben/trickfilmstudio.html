@@ -12,7 +12,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <link rel="stylesheet" href="../css/categories.css">
-    <link rel="stylesheet" href="../css/film.css?v=3">
+    <link rel="stylesheet" href="../css/film.css?v=4">
 </head>
 
 <body class="dw-page">
@@ -51,7 +51,7 @@
 <main>
  <nav>
   <a class="dw-back" href="../kategorien/kreativ.html">← <span data-i18n="creative"></span></a>
-  <details><summary data-i18n="fHelp"></summary><p data-i18n="fHow"></p></details>
+  <details><summary data-i18n="fHelp"></summary><p data-i18n="fHow"></p><p data-i18n="fDrawHelp"></p></details>
  </nav>
  <section id="editor">
   <div class="top">
@@ -90,10 +90,21 @@
      <button data-tool="brush"><img class="dw-symbol" src="../icons/brush.svg" alt=""> <span data-i18n="fBrush"></span></button>
      <button data-tool="erase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14 14 3l7 7-11 11H9zM8 9l7 7M9 21h13"/></svg> <span data-i18n="fErase"></span></button>
      <button data-tool="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20m-10-10v20M8 6l4-4 4 4m2 2 4 4-4 4m-2 2-4 4-4-4m-2-2-4-4 4-4"/></svg> <span data-i18n="fMove"></span></button>
+     <button data-tool="segment"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4"/></svg><span data-i18n="fsegment"></span></button>
+     <button data-tool="rect"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5H22V19H2Z"/></svg><span data-i18n="frect"></span></button>
+     <button data-tool="square"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3H21V21H3Z"/></svg><span data-i18n="fsquare"></span></button>
+     <button data-tool="circle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/></svg><span data-i18n="fcircle"></span></button>
+     <button data-tool="oval"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12a10 7 0 1 0 20 0a10 7 0 1 0-20 0"/></svg><span data-i18n="foval"></span></button>
+     <button data-tool="triangle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 22 21H2Z"/></svg><span data-i18n="ftriangle"></span></button>
+     <button data-tool="bucket"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 13 12 3 21 12 11 22Z M4 3l8 8 M3 13h16 M21 16q-4 6 0 6t0-6"/></svg><span data-i18n="fbucket"></span></button>
     </div>
     <div id="paint">
+     <div id="modes" hidden>
+      <button id="outline" aria-pressed="true" data-i18n="fOutline"></button>
+      <button id="solid" aria-pressed="false" data-i18n="fSolid"></button>
+     </div>
      <div id="palette"></div>
-     <label><span data-i18n="fSize"></span><input id="size" type="range" min="1" max="60" value="6"></label>
+     <label id="widthControl"><span data-i18n="fSize"></span><input id="size" type="range" min="1" max="60" value="6"></label>
     </div>
     <div id="transform" hidden>
      <label><span data-i18n="fScale"></span><input id="scale" type="range" min="10" max="160"></label>
@@ -130,5 +141,5 @@
 <script src="../js/icon-source.js"></script>
 <script src="../js/language.js"></script>
 <script src="../js/vendor/gifenc.js"></script>
-<script src="../js/film.js?v=3"></script>
+<script src="../js/film.js?v=4"></script>
 </body></html>

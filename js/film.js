@@ -1,6 +1,10 @@
 "use strict";
 (()=>{
 const labels={
+ segment:"Linie|Line|Лінія",rect:"Rechteck|Rectangle|Прямокутник",square:"Quadrat|Square|Квадрат",
+ circle:"Kreis|Circle|Коло",oval:"Ellipse|Ellipse|Еліпс",triangle:"Dreieck|Triangle|Трикутник",
+ bucket:"Füllen|Fill|Заливка",Outline:"Umriss|Outline|Контур",Solid:"Gefüllt|Solid|Суцільна",
+ DrawHelp:"Wähle eine Form und ziehe sie auf dem Blatt auf. Lass los, wenn die Größe stimmt. Mit „Füllen“ färbst du eine geschlossene Fläche oder den Hintergrund. Läuft Farbe aus, tippe auf „Zurück“ und schließe die Lücke. Ein importierter Klecks bleibt vor der Zeichnung.|Choose a shape and drag on the canvas. Release when the size is right. Use Fill inside a closed outline or on the background. If paint escapes, undo and close the gap. An imported blot stays in front of your drawing.|Вибери фігуру й проведи по полотну. Відпусти, коли розмір підійде. Заливка зафарбовує замкнену область або тло. Якщо фарба витекла, скасуй дію й закрий розрив. Імпортована пляма залишається поверх малюнка.",
  Share:"GIF teilen|Share GIF|Поділитися GIF",
  OpenGif:"GIF in neuem Tab öffnen|Open GIF in a new tab|Відкрити GIF у новій вкладці",
  CheckDownload:"Schau in den Downloads nach. Fehlt die Datei? Öffne das GIF in einem neuen Tab und halte das Bild gedrückt.|Check Downloads. If the file is missing, open the GIF in a new tab and press and hold the image.|Перевір завантаження. Якщо файлу немає, відкрий GIF у новій вкладці й утримуй зображення.",
@@ -45,7 +49,9 @@ const frame=()=>({lines:[],x:480,y:270,scale:100,angle:0,actor:false});
 const empty=()=>({version:1,frames:[frame()],fps:6,loop:true,index:0,png:null});
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 let project=empty(),image=null,tool="pen",ink=0,gesture=null,playing=false,stamp=0,raf,notice="",demo=false,loading=true;
-const widths={pen:6,brush:25,erase:36},past=[],future=[];
+const shapes=["segment","rect","square","circle","oval","triangle"];
+let solid=false;
+const widths={shape:5,pen:6,brush:25,erase:36},past=[],future=[];
 const current=()=>project.frames[project.index];
 const cloneFrame=f=>({...f,lines:f.lines.slice()});
 function snapshot(){return {png:project.png,index:project.index,frames:project.frames.map(cloneFrame)}}
@@ -57,23 +63,86 @@ function restore(from,to){
  to.push(snapshot());Object.assign(project,from.pop());commit();
 }
 // A transparent paint layer and an independent character transform for each frame.
+function shapePath(g,s){
+ const [x,y,a,b]=s.points;
+ let w=a-x,h=b-y;
+ if(s.kind==="square"||s.kind==="circle"){
+  const side=Math.max(Math.abs(w),Math.abs(h));
+  w=w<0?-side:side;h=h<0?-side:side;
+ }
+ if(s.kind==="segment"){g.moveTo(x,y);g.lineTo(a,b)}
+ else if(s.kind==="circle"||s.kind==="oval"){
+  g.ellipse(x+w/2,y+h/2,Math.abs(w)/2,Math.abs(h)/2,0,0,Math.PI*2);
+ }else if(s.kind==="triangle"){
+  g.moveTo(x+w/2,y);g.lineTo(x+w,y+h);g.lineTo(x,y+h);g.closePath();
+ }else g.rect(x,y,w,h);
+ if(s.solid&&s.kind!=="segment")g.fill();else g.stroke();
+}
+// Store horizontal runs once. Replaying a frame never reruns a flood fill.
+function fillRegion(f,x,y){
+ const start=clamp(Math.floor(y),0,H-1)*W+clamp(Math.floor(x),0,W-1);
+ drawBase(f);
+ const rgba=layer.getImageData(0,0,W,H).data;
+ const rgb=(p,k)=>255+(rgba[4*p+k]-255)*rgba[4*p+3]/255;
+ const target=[0,1,2].map(k=>rgb(start,k));
+ const color=parseInt(palette[ink].slice(1),16);
+ if(target.every((v,k)=>Math.abs(v-((color>>((2-k)*8))&255))<1))return;
+ const mask=new Uint8Array(W*H),queue=new Int32Array(W*H);
+ let head=0,tail=0;
+ function visit(p){
+  if(mask[p])return;
+  mask[p]=1;
+  if(Math.abs(rgb(p,0)-target[0])>28||Math.abs(rgb(p,1)-target[1])>28||Math.abs(rgb(p,2)-target[2])>28)return;
+  mask[p]=2;queue[tail++]=p;
+ }
+ visit(start);
+ while(head<tail){
+  const p=queue[head++];
+  if(p%W)visit(p-1);
+  if(p%W<W-1)visit(p+1);
+  if(p>=W)visit(p-W);
+  if(p<W*(H-1))visit(p+W);
+ }
+ const runs=[];
+ for(let i=0;i<mask.length;){
+  if(mask[i]!==2){i++;continue}
+  const a=i++;
+  while(i%W&&mask[i]===2)i++;
+  runs.push(a,i-a);
+ }
+ const pose=f.actor?[480,270,100,0]:[f.x,f.y,f.scale,f.angle];
+ checkpoint();f.lines.push({kind:"bucket",ink,width:1,points:runs,pose});commit(false);
+}
+function drawFill(g,s){
+ const [x,y,scale,angle]=s.pose;
+ g.translate(480,270);g.scale(100/scale,100/scale);g.rotate(-angle*Math.PI/180);g.translate(-x,-y);
+ for(let i=0;i<s.points.length;i+=2){
+  const p=s.points[i];g.rect(p%W,Math.floor(p/W),s.points[i+1],1);
+ }
+ g.fill();
+}
 function line(g,s){
  g.save();g.globalCompositeOperation=s.kind==="erase"?"destination-out":"source-over";
  g.lineJoin=g.lineCap="round";g.strokeStyle=g.fillStyle=palette[s.ink];g.lineWidth=s.width;
  if(s.kind==="brush")g.globalAlpha=.48;
  const p=s.points;g.beginPath();
- if(p.length===2){g.arc(p[0],p[1],s.width/2,0,Math.PI*2);g.fill()}
+ if(s.kind==="bucket")drawFill(g,s);
+ else if(shapes.includes(s.kind))shapePath(g,s);
+ else if(p.length===2){g.arc(p[0],p[1],s.width/2,0,Math.PI*2);g.fill()}
  else{g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()}
  g.restore();
 }
 function transform(g,f){
  g.translate(f.x,f.y);g.rotate(f.angle*Math.PI/180);g.scale(f.scale/100,f.scale/100);g.translate(-W/2,-H/2);
 }
-function paint(g,f){
+function drawBase(f){
  layer.clearRect(0,0,W,H);layer.save();
  if(!f.actor)transform(layer,f);
  for(const s of f.lines)line(layer,s);
  layer.restore();
+}
+function paint(g,f){
+ drawBase(f);
  if(f.actor&&image){
   layer.save();transform(layer,f);
   const k=Math.min(680/image.width,390/image.height),w=image.width*k,h=image.height*k;
@@ -119,7 +188,12 @@ function sync(){
  $("left").disabled=project.index===0;$("right").disabled=project.index===project.frames.length-1;
  $("scale").value=f.scale;$("angle").value=f.angle;
  $("paint").hidden=tool==="move";$("transform").hidden=tool!=="move";
- $("size").value=widths[tool]||6;
+ const shape=shapes.includes(tool),closed=shape&&tool!=="segment";
+ $("modes").hidden=!closed;
+ $("solid").setAttribute("aria-pressed",solid);
+ $("outline").setAttribute("aria-pressed",!solid);
+ $("widthControl").hidden=tool==="bucket"||(closed&&solid);
+ $("size").value=widths[shape?"shape":tool]||6;
  stage.style.cursor=tool==="move"?"move":"crosshair";
  document.querySelectorAll("[data-tool]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tool===tool));
  $("palette").querySelectorAll("button").forEach((b,i)=>{
@@ -179,11 +253,16 @@ function local(x,y,f){
 }
 stage.onpointerdown=e=>{
  if(loading||gesture||e.button!==0)return;
- stop();stage.setPointerCapture(e.pointerId);
+ stop();
  const [x,y]=point(e),f=current();
+ if(tool==="bucket"){fillRegion(f,x,y);return}
+ stage.setPointerCapture(e.pointerId);
  checkpoint();gesture={id:e.pointerId,x,y,ox:f.x,oy:f.y};
  if(tool!=="move"){
-  gesture.s={kind:tool,width:widths[tool],ink,points:local(x,y,f)};f.lines.push(gesture.s);
+  const shape=shapes.includes(tool),p=local(x,y,f);
+  gesture.s={kind:tool,width:widths[shape?"shape":tool],ink,points:shape?[...p,...p]:p};
+  if(shape)gesture.s.solid=solid&&tool!=="segment";
+  f.lines.push(gesture.s);
  }
  render();
 };
@@ -193,7 +272,7 @@ stage.onpointermove=e=>{
  if(s){
   const [a,b]=local(x,y,f),n=s.points.length;
   if(s.points[n-2]===a&&s.points[n-1]===b)return;
-  s.points.push(a,b);
+  if(shapes.includes(s.kind)){s.points[2]=a;s.points[3]=b}else s.points.push(a,b);
  }else{
   f.x=clamp(Math.round(gesture.ox+x-gesture.x),0,W);
   f.y=clamp(Math.round(gesture.oy+y-gesture.y),0,H);
@@ -201,7 +280,14 @@ stage.onpointermove=e=>{
  render();
 };
 stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>{
- if(gesture&&e.pointerId===gesture.id){gesture=null;commit(false)}
+ if(!gesture||e.pointerId!==gesture.id)return;
+ if(gesture.s&&shapes.includes(gesture.s.kind)&&e.type==="pointerup")stage.onpointermove(e);
+ const s=gesture.s;gesture=null;
+ if(s&&shapes.includes(s.kind)){
+  const [x,y,a,b]=s.points;
+  if(e.type==="pointercancel"||(x===a&&y===b)){current().lines.pop();past.pop();sync();return}
+ }
+ commit(false);
 };
 function action(b,fn){b.onclick=()=>{if(gesture||loading)return;stop();fn()}}
 document.querySelectorAll("[data-tool]").forEach(b=>action(b,()=>{tool=b.dataset.tool;sync()}));
@@ -209,7 +295,9 @@ palette.forEach((c,i)=>{
  const b=document.createElement("button");b.style.setProperty("--ink",c);
  action(b,()=>{ink=i;if(tool==="erase")tool="pen";sync()});$("palette").appendChild(b);
 });
-$("size").oninput=e=>widths[tool]=+e.target.value;
+$("size").oninput=e=>widths[shapes.includes(tool)?"shape":tool]=+e.target.value;
+action($("outline"),()=>{solid=false;sync()});
+action($("solid"),()=>{solid=true;sync()});
 for(const k of ["scale","angle"]){
  let changing=false;
  $(k).oninput=e=>{
@@ -311,7 +399,13 @@ function validate(p){
   check(int(f.x,0,W)&&int(f.y,0,H)&&int(f.scale,10,160)&&int(f.angle,-180,180));
   check(typeof f.actor==="boolean"&&(!f.actor||p.png)&&Array.isArray(f.lines));
   for(const s of f.lines){
-   check(["pen","brush","erase"].includes(s.kind)&&int(s.width,1,60)&&int(s.ink,0,palette.length-1));
+   check(["pen","brush","erase","bucket",...shapes].includes(s.kind)&&int(s.width,1,60)&&int(s.ink,0,palette.length-1));
+   if(shapes.includes(s.kind))check(s.points.length===4&&typeof s.solid==="boolean");
+   if(s.kind==="bucket"){
+    check(Array.isArray(s.pose)&&s.pose.length===4&&int(s.pose[0],0,W)&&int(s.pose[1],0,H)&&int(s.pose[2],10,160)&&int(s.pose[3],-180,180));
+    check(Array.isArray(s.points)&&s.points.length<=W*H*2);
+    for(let i=0;i<s.points.length;i+=2)check(int(s.points[i],0,W*H-1)&&int(s.points[i+1],1,W-s.points[i]%W));
+   }
    check(Array.isArray(s.points)&&s.points.length>=2&&s.points.length%2===0&&s.points.every(Number.isFinite));
   }
  }

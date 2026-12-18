@@ -87,3 +87,25 @@ aside{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:9px;
 #formats #openGif{padding:10px 0;margin:3px 0 6px;font-weight:bold}
 #formats #gifPreview{-webkit-touch-callout:default;user-select:auto;touch-action:auto}
 @media(max-height:550px){#formats{padding:12px}#formats h2,#formats p{margin:4px}#gifPreview{max-height:20vh}}
+.desk{grid-template-columns:264px minmax(0,1fr)}
+.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#editor .tools button{font-size:12px;min-height:50px;overflow-wrap:anywhere}
+#editor .tools [data-tool=bucket]{grid-column:span 2}
+#editor .tools [data-tool=bucket] svg{color:#1970ac}
+#editor .tools [data-tool=bucket][aria-pressed=true] svg{color:white}
+#modes:not([hidden]){display:flex;gap:5px;margin-bottom:12px}
+#editor #modes button{flex:1;padding:5px;min-height:38px;font-size:14px}
+#editor #modes button[aria-pressed=true]{background:#6043a5}
+#widthControl[hidden]{display:none}
+#editor #palette button{width:34px;height:34px;min-height:34px}
+@media(max-width:780px){
+ #editor #palette button{width:clamp(22px,6.6vw,32px);height:clamp(22px,6.6vw,32px);min-height:0}
+ .tools{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #editor .tools button{font-size:11px}
+ #editor #modes button{font-size:12px}
+}
+@media(max-width:470px){
+ .tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #editor .tools button{min-height:42px}
+ .tools svg,.tools img{height:18px;width:18px}
+}
