@@ -12,6 +12,18 @@
 const texts = {
 
     de: {
+        rulesTitle: "Spielregeln – So geht’s",
+        rulesGoal: "Knacke den geheimen Code! Tippe auf 3, 4 oder 5 verschiedene Ziffern, bis alle Felder gefüllt sind.",
+        rulesCheck: "Tippe auf „Code überprüfen“. Vergleiche deine Versuche und probiere es erneut.",
+        rulesClassic: "Klassisch: Du siehst, wie viele Ziffern am richtigen Platz stehen.",
+        rulesExtended: "Erweitert: Du siehst zusätzlich, wie viele Ziffern am falschen Platz stehen und wie viele im Code fehlen.",
+        rulesCounts: "Die Punkte verraten nur die Anzahl. Welche Ziffern gemeint sind, findest du selbst heraus!",
+        rulesExample: "Beispiel im erweiterten Modus",
+        rulesExact: "2 am richtigen Platz (3 und 7)",
+        rulesMisplaced: "1 am falschen Platz (2 gehört ans Ende)",
+        rulesAbsent: "1 nicht im Code (9)",
+        rulesTip: "Tipp: Wähle „Ziffern ausschließen“ und tippe auf eine Ziffer, um sie zu streichen. Tippe erneut, um sie zurückzuholen. Wähle dann „Ziffern eingeben“.",
+
         subtitle: "Knacke den geheimen Code!",
         back: "← Logik & Rätsel",
         difficulty: "Schwierigkeit",
@@ -70,6 +82,18 @@ const texts = {
     },
 
     en: {
+        rulesTitle: "How to play",
+        rulesGoal: "Crack the secret code! Tap 3, 4 or 5 different digits to fill all the boxes.",
+        rulesCheck: "Tap “Check code”. Compare your guesses and try again.",
+        rulesClassic: "Classic: See how many digits are in the right place.",
+        rulesExtended: "Extended: Also see how many digits are in the wrong place and how many are missing from the code.",
+        rulesCounts: "The dots only tell you how many. You work out which digits they mean!",
+        rulesExample: "Example in extended mode",
+        rulesExact: "2 in the right place (3 and 7)",
+        rulesMisplaced: "1 in the wrong place (2 goes last)",
+        rulesAbsent: "1 missing from the code (9)",
+        rulesTip: "Tip: Choose “Exclude digits” and tap a digit to cross it out. Tap it again to bring it back. Then choose “Enter digits”.",
+
         subtitle: "Crack the secret code!",
         back: "← Logic & Puzzles",
         difficulty: "Difficulty",
@@ -128,6 +152,18 @@ const texts = {
     },
 
     uk: {
+        rulesTitle: "Правила гри",
+        rulesGoal: "Розгадай секретний код! Натисни на 3, 4 або 5 різних цифр, щоб заповнити всі клітинки.",
+        rulesCheck: "Натисни «Перевірити код». Порівняй свої спроби та спробуй ще раз.",
+        rulesClassic: "Класичний режим показує, скільки цифр стоять на своїх місцях.",
+        rulesExtended: "Розширений режим також показує, скільки цифр стоять не на своїх місцях і скількох у коді немає.",
+        rulesCounts: "Крапки показують лише кількість. З’ясуй, про які саме цифри йдеться!",
+        rulesExample: "Приклад у розширеному режимі",
+        rulesExact: "2 на своїх місцях (3 і 7)",
+        rulesMisplaced: "1 не на своєму місці (2 має стояти в кінці)",
+        rulesAbsent: "1 немає в коді (9)",
+        rulesTip: "Порада. Вибери «Виключити цифри» й натисни на цифру, щоб закреслити її. Натисни ще раз, щоб повернути її. Потім вибери «Ввести цифри».",
+
         subtitle: "Розгадай секретний код!",
         back: "← Логіка та головоломки",
         difficulty: "Складність",
@@ -1190,7 +1226,8 @@ document.addEventListener("keydown", event => {
 
     } else if (
         event.key === "Enter" &&
-        tag !== "BUTTON"
+        tag !== "BUTTON" &&
+        tag !== "SUMMARY"
     ) {
 
         event.preventDefault();
