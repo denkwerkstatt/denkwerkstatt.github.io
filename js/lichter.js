@@ -10,6 +10,7 @@ function toggle(i){
     }
 }
 function start(){
+    score.begin();
     n=Number($("size").value);
     const indices=Array.from({length:n*n},(_,i)=>i);
     do{
@@ -22,15 +23,16 @@ function start(){
     board.replaceChildren();
     for(let i=0;i<n*n;i++){
         const b=document.createElement("button");
-        b.onclick=()=>{past.push(i);toggle(i);render()};
+        b.onclick=()=>{score.move();past.push(i);toggle(i);render()};
         board.append(b);
     }
     reset();
 }
-function reset(){lamps=initial.slice();past=[];render()}
+function reset(){score.restart();lamps=initial.slice();past=[];render()}
 function undo(){if(past.length)toggle(past.pop());render()}
 function render(){
     const won=!lamps.some(Boolean);
+    if(won)score.finish();
     lamps.forEach((v,i)=>{
         const b=$("board").children[i];
         b.setAttribute("aria-label",(Math.floor(i/n)+1)+" / "+(i%n+1)+" · "+t(v?"on":"off"));

@@ -37,7 +37,7 @@ const translations = {
         patternBreaker: "Muster-Knacker",
         patternBreakerDescription: "Entdecke Muster, erkenne Regeln und setze Folgen fort!",
 
-        sudoku: "Mini-Sudoku",
+        sudoku: "Sudoku",
         sudokuDescription: "Eine Reihe, eine Spalte, ein Block – jedes Zeichen nur einmal!",
 
         lichter: "Lichter aus!",
@@ -92,7 +92,7 @@ const translations = {
         logicPuzzles: "Logic Puzzles",
         logicPuzzlesDescription: "Solve puzzles and think logically.",
 
-        sudoku: "Mini Sudoku",
+        sudoku: "Sudoku",
         sudokuDescription: "Use each symbol once per row, column and box!",
 
         lichter: "Lights Out!",
@@ -147,7 +147,7 @@ const translations = {
         logicPuzzles: "Логічні задачі",
         logicPuzzlesDescription: "Розв’язуй головоломки та мисли логічно.",
 
-        sudoku: "Мінісудоку",
+        sudoku: "Судоку",
         sudokuDescription: "Кожен знак лише раз у рядку, стовпчику й блоці!",
 
         lichter: "Вимкни світло!",

@@ -45,6 +45,7 @@ function countSolutions(puzzle) {
     return search();
 }
 function start(){
+    score.begin();
     n=Number($("size").value);
     height=n===9?3:2;
     width=n/height;
@@ -61,11 +62,13 @@ function start(){
     reset();
 }
 function reset(){
+    score.restart();
     cells=given.slice();past=[];checked=false;selected=cells.indexOf(0);
     render();
 }
 function enter(v){
     if(given[selected]||cells[selected]===v)return;
+    score.move();
     past.push([selected,cells[selected]]);
     cells[selected]=v;checked=false;render();
 }
@@ -76,6 +79,7 @@ function undo(){
 function render(){
     const symbol=v=>!v?"":$("style").value==="d"?String(v):"●▲■◆★♥✚☀☾"[v-1];
     const board=$("board");
+    board.classList.toggle("large",n===9);
     board.style.setProperty("--n",n);
     board.replaceChildren();
     cells.forEach((v,i)=>{
@@ -98,8 +102,8 @@ function render(){
     }
     $("undo").disabled=!past.length;
     const errors=cells.some((v,i)=>v&&v!==answer[i]),left=cells.filter(v=>!v).length;
-    if(!left&&!errors)message("win");
-    else if(checked)message(errors?"error":"ok");
+    if(!left&&!errors){score.finish();message("win")}
+    else if(checked){if(errors)score.fail();message(errors?"error":"ok")}
     else message("empty"," · "+left);
 }
 $("size").onchange=start;

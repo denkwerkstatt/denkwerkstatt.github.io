@@ -14,3 +14,8 @@ main{width:min(920px,95%);margin:18px auto;flex:1}
 #board{display:grid;margin:16px auto;width:min(100%,54vh,485px);aspect-ratio:1;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr)}
 #board button{min-height:0;padding:0;min-width:0}
 @media(max-width:650px){.dw-header{padding-top:55px}#game .tools button,select{font-size:.92rem;padding:10px}}
+.scores{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px auto;max-width:640px}
+.scores div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:7px 2px;background:#eff5fc;color:#365378;font-size:clamp(11px,2.6vw,15px);border-radius:10px}
+.scores div:last-child{background:#fff3ce;color:#764e0a}
+.scores strong{font-size:20px;font-variant-numeric:tabular-nums}
+@media(max-width:540px){.scores div{flex-direction:column;justify-content:space-between}}
