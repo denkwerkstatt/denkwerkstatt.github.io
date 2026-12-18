@@ -40,8 +40,8 @@ canvas{display:block;touch-action:none;width:100%;max-width:calc((100vh - 315px)
  .desk{grid-template-columns:1fr;gap:8px}
  aside{display:grid;gap:10px;grid-template-columns:1fr 1fr;align-items:center}
  .tools,#paints{grid-column:1/-1}
- .tools{grid-template-columns:repeat(3,1fr)}
- #studio .tools button{justify-content:center;padding:6px;gap:4px}
+ .tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #studio .tools button{justify-content:center;flex-direction:column;padding:6px 1px;gap:4px;font-size:clamp(11px,3.4vw,14px);overflow-wrap:anywhere}
  #paints{grid-template-columns:repeat(12,1fr);gap:4px}
  #studio #paints button{width:34px;height:34px;min-height:34px}
  #studio{padding:10px}
@@ -50,7 +50,7 @@ canvas{display:block;touch-action:none;width:100%;max-width:calc((100vh - 315px)
  .paper{padding:3px}
  #status{order:3;flex-basis:100%;text-align:center}
 }
-@media(max-width:510px){#paints{grid-template-columns:repeat(6,1fr);row-gap:9px}.tools svg{display:none}.dw-back,summary{font-size:14px;padding:10px}.cluster{flex-wrap:wrap}.dw-header p{font-size:15px}}
+@media(max-width:510px){#paints{grid-template-columns:repeat(6,1fr);row-gap:9px}.dw-back,summary{font-size:14px;padding:10px}.cluster{flex-wrap:wrap}.dw-header p{font-size:15px}}
 .paper{grid-template-columns:minmax(0,1fr)}
 .paper canvas{grid-area:1/1}
 .flap{clip-path:inset(0 0 0 50%);pointer-events:none;transform-origin:center;box-shadow:none}

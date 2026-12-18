@@ -5,7 +5,7 @@ const words={
  instructions:"Tippe auf „Leeres Blatt“ oder starte mit einem Zufallsklecks. Setze mit dem Finger bunte Kleckse auf eine Seite. „Blatt falten“ druckt die Farbe auf die andere Seite. Mit „Spiegel“ malst du sofort auf beiden Seiten. Schalte ihn aus und zeichne mit dem Stift Augen, Flügel oder etwas ganz anderes dazu. Speichere dein Bild als PNG.|Start with a blank sheet or a random blot. Tap to put colour on one side. Fold the sheet to print the colours on the other side. Turn on Mirror to paint on both sides at once. Turn it off and use the pencil to add eyes, wings or something of your own. Save your picture as a PNG.|Почни з чистого аркуша або випадкової плями. Торкнися однієї половини, щоб поставити кольорові плями. Склади аркуш, щоб відбити фарби на іншій половині. Увімкни дзеркало, щоб малювати з обох боків одночасно. Вимкни його й домалюй олівцем очі, крила чи щось своє. Збережи малюнок у форматі PNG.",
  emptySheet:"Leeres Blatt|Blank sheet|Чистий аркуш",randomArt:"Zufallsklecks|Random blot|Випадкова пляма",
  backStep:"Zurück|Undo|Скасувати",forwardStep:"Vor|Redo|Повторити",large:"Vollbild|Full screen|На весь екран",small:"Verkleinern|Exit full screen|Згорнути",
- splash:"Klecks|Inkblot|Пляма",pen:"Stift|Pencil|Олівець",rub:"Radierer|Eraser|Гумка",size:"Größe|Size|Розмір",
+ klecksBrush:"Pinsel|Brush|Пензель",splash:"Klecks|Inkblot|Пляма",pen:"Stift|Pencil|Олівець",rub:"Radierer|Eraser|Гумка",size:"Größe|Size|Розмір",
  mirror:"Spiegel|Mirror|Дзеркало",fold:"Blatt falten & öffnen|Fold & open|Скласти й розгорнути",download:"Bild speichern|Save picture|Зберегти малюнок",
  savedArt:"Entwurf im Browser gespeichert|Draft saved in this browser|Чернетку збережено в браузері",
  noSave:"Bitte als PNG sichern.|Save as PNG to keep this picture.|Збережи малюнок у форматі PNG.",
@@ -17,7 +17,7 @@ const $=id=>document.getElementById(id),canvas=$("sheet"),ctx=canvas.getContext(
 const colours=["#182742","#8850c9","#2961db","#009ebc","#14955b","#93c640","#ffd034","#ff8428","#e63c47","#de298c","#8a502d","#fff3cd"];
 const names=["Nachtblau|Midnight|Темно-синій","Violett|Purple|Фіолетовий","Blau|Blue|Синій","Türkis|Turquoise|Бірюзовий","Grün|Green|Зелений","Limette|Lime|Салатовий","Gelb|Yellow|Жовтий","Orange|Orange|Помаранчевий","Rot|Red|Червоний","Pink|Pink|Рожевий","Braun|Brown|Коричневий","Creme|Cream|Кремовий"];
 const language=()=>({de:0,en:1,uk:2}[document.documentElement.lang]||0);
-const selectedSize={splash:5,pen:3,rub:5},key="dw-klecks-v1",past=[],future=[];
+const selectedSize={splash:5,pen:3,brush:4,rub:5},key="dw-klecks-v1",past=[],future=[];
 let tool="splash",colour=9,mirror=false,stroke=null,status="example",timer,changed=false;
 function refresh(){
  document.title=translations[document.documentElement.lang].blot+" · DenkWerkstatt";
@@ -153,7 +153,7 @@ canvas.onpointerdown=e=>{
  if(stroke||e.button!==0)return;
  canvas.setPointerCapture(e.pointerId);remember();
  const p=point(e),n=selectedSize[tool];
- stroke={id:e.pointerId,tool,mirror,ink:tool==="rub"?"white":colours[colour],radius:tool==="pen"?n*1.6:tool==="rub"?n*8:12+n*12,last:p};
+ stroke={id:e.pointerId,tool,mirror,ink:tool==="rub"?"white":colours[colour],radius:tool==="pen"?n*1.6:tool==="brush"?n*5:tool==="rub"?n*8:12+n*12,last:p};
  paint(p,true);
 };
 canvas.onpointermove=e=>{if(stroke&&e.pointerId===stroke.id)paint(point(e))};
