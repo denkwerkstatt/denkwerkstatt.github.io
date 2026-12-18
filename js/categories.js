@@ -36,6 +36,12 @@ const categories = [
                 title: "trafficJam",
                 description: "trafficJamDescription",
                 url: "../aufgaben/verkehrschaos.html"
+            },
+            {
+                "icon": "🔢",
+                "title": "sudoku",
+                "description": "sudokuDescription",
+                "url": "../aufgaben/sudoku.html"
             }
         ]
     },

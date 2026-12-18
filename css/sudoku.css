@@ -1,0 +1,7 @@
+#board{border:solid #28496d;border-width:0 3px 3px 0}
+#board button{border:solid #28496d;border-width:1px 0 0 1px;border-radius:0;font:700 clamp(16px,calc(64vmin / var(--n)),42px) Arial;background:white;color:#175eb7}
+#board .fixed:disabled{opacity:1;color:#182f4b;background:#e8eff7}
+#board .selected{background:#fff0b9;box-shadow:inset 0 0 0 3px #efa724}
+#board .wrong{background:#ffdfdf;color:#ab2035;text-decoration:underline}
+#keys button{font-size:21px;min-width:42px}
+#keys{max-width:510px}
