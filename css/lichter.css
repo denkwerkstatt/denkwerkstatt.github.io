@@ -1,0 +1,6 @@
+#board{padding:3%;gap:2%;border-radius:20px;background:#102441;box-shadow:0 6px 16px #16365733}
+#board button{background:#203c60;display:grid;place-items:center;opacity:1;border:1px solid #446080}
+#board button::before{content:"";width:44%;aspect-ratio:1;border-radius:50%;border:2px solid #7492ad;background:#132d50}
+#board button[aria-pressed=true]{background:#ffdf72;border-color:#ffc045;box-shadow:0 0 12px #ffcf4066}
+#board button[aria-pressed=true]::before{background:#fffad3;border-color:#fff;box-shadow:0 0 15px #fff}
+#board button:focus-visible{outline-color:#54ecff}

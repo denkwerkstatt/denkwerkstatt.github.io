@@ -42,6 +42,12 @@ const categories = [
                 "title": "sudoku",
                 "description": "sudokuDescription",
                 "url": "../aufgaben/sudoku.html"
+            },
+            {
+                "icon": "💡",
+                "title": "lichter",
+                "description": "lichterDescription",
+                "url": "../aufgaben/lichter.html"
             }
         ]
     },

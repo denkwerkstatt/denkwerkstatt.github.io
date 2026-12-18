@@ -40,6 +40,9 @@ const translations = {
         sudoku: "Mini-Sudoku",
         sudokuDescription: "Eine Reihe, eine Spalte, ein Block – jedes Zeichen nur einmal!",
 
+        lichter: "Lichter aus!",
+        lichterDescription: "Schalte mit möglichst wenigen Zügen alle Lampen aus.",
+
         trafficJam: "Verkehrschaos",
         trafficJamDescription: "Verschiebe die Fahrzeuge und befreie das rote Auto!",
 
@@ -92,6 +95,9 @@ const translations = {
         sudoku: "Mini Sudoku",
         sudokuDescription: "Use each symbol once per row, column and box!",
 
+        lichter: "Lights Out!",
+        lichterDescription: "Switch off every light in as few moves as possible.",
+
         trafficJam: "Traffic Jam",
         trafficJamDescription: "Move the vehicles and free the red car!",
 
@@ -143,6 +149,9 @@ const translations = {
 
         sudoku: "Мінісудоку",
         sudokuDescription: "Кожен знак лише раз у рядку, стовпчику й блоці!",
+
+        lichter: "Вимкни світло!",
+        lichterDescription: "Загаси всі лампочки за якомога менше ходів.",
 
         trafficJam: "Транспортний затор",
         trafficJamDescription: "Переміщуй автомобілі та звільни шлях для червоної машини!",
