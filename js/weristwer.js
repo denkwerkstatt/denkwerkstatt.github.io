@@ -11,12 +11,14 @@ words({
     topic3:["Schulsachen","School supplies","Шкільне приладдя"],
     topic4:["Reiseziele","Destinations","Подорожі"],
     topic5:["Wohnhäuser","Houses","Будинки"],
-    instructions:["Jedes Kind hat genau ein Bild. Jedes Bild gehört nur einem Kind. Lies alle Hinweise. Tippe auf ein Feld, um es zu ändern. Finde alle richtigen Paare. Du musst nicht alle Kreuze setzen. Erledigte Hinweise kannst du antippen und durchstreichen.",
-    "Each child has one picture. Each picture belongs to just one child. Read all the clues and tap a cell to change it. Find every pair. You can leave out the crosses. Tap a clue to cross it off.",
-    "Кожна дитина має один малюнок. Кожен малюнок належить лише одній дитині. Прочитай підказки. Натискай клітинку, щоб змінити позначку. Знайди всі пари. Ставити всі хрестики не обов’язково. Натисни підказку, щоб закреслити її."],
+    instructions:["Lies alle Hinweise. Tippe auf ein Feld, um es zu ändern. Finde alle richtigen Paare. Du musst nicht alle Kreuze setzen. Erledigte Hinweise kannst du antippen und durchstreichen.",
+    "Read all the clues and tap a cell to change it. Find every pair. You can leave out the crosses. Tap a clue to cross it off.",
+    "Прочитай підказки. Натискай клітинку, щоб змінити позначку. Знайди всі пари. Ставити всі хрестики не обов’язково. Натисни підказку, щоб закреслити її."],
     cycle:["Tippen: ? offen → × nein → ✓ ja → ?","Tap: ? unknown → × no → ✓ yes → ?","Натискай: ? невідомо → × ні → ✓ так → ?"],
     hint:["Hinweis","Hint","Підказка"],check:["Prüfen","Check","Перевірити"],
-    prompt:["Wer bekommt welches Bild?","Who gets which picture?","Кому який малюнок?"],
+    together:["Alle Hinweise gelten gleichzeitig. Beachte auch die Sätze zum selben Kind.","All clues apply at the same time. Combine clues about the same child.","Усі підказки правильні одночасно. Поєднуй підказки про ту саму дитину."],
+    automatic:["Bei ✓ die übrige Zeile und Spalte ausschließen","With ✓, cross out the rest of the row and column","Після ✓ викреслювати решту рядка й стовпчика"],
+    prompt:["Finde für jedes Kind die passende Antwort.","Find the right answer for each child.","Знайди відповідь для кожної дитини."],
     ok:["Bisher richtig!","Correct so far!","Поки все правильно!"],
     wrong:["Überprüfe die roten Felder.","Review the cells in red.","Перевір червоні клітинки."],
     shown:["Ein Feld ist markiert.","One cell has been revealed.","Відкрито одну клітинку."],
@@ -76,15 +78,93 @@ function item(x){
     const theme=topics[$("theme").value],index=items[x];
     return {icon:Array.from(theme[0])[index],name:theme[lang()].split("|")[index]};
 }
+const stories=[
+    ["Jedes Kind hat genau ein Haustier. Jede Tierart kommt nur einmal vor. Wer hat welches Tier?",
+     "Each child has exactly one pet. No two children have the same kind of pet. Who has which pet?",
+     "У кожної дитини є лише одна домашня тварина. У всіх дітей тварини різні. У кого яка тварина?"],
+    ["Jedes Kind hat genau ein Lieblingsessen. Alle mögen etwas anderes am liebsten. Wer mag was am liebsten?",
+     "Each child has one favourite food. Everyone has a different favourite. Which food does each child like best?",
+     "У кожної дитини є одна улюблена страва. У всіх дітей ці страви різні. Хто що любить найбільше?"],
+    ["Jedes Kind hat genau eine Lieblingssportart. Alle haben verschiedene Lieblingssportarten. Welche gehört zu wem?",
+     "Each child has one favourite sport. Everyone has a different favourite. Which sport does each child like best?",
+     "У кожної дитини є один улюблений вид спорту. У всіх дітей вони різні. Хто який спорт любить найбільше?"],
+    ["Jedes Kind bringt genau eine Schulsache mit. Alle bringen etwas anderes mit. Wer bringt was mit?",
+     "Each child brings one school item. Everyone brings something different. Who brings what?",
+     "Кожна дитина приносить одну річ до школи. Усі речі різні. Хто що приносить?"],
+    ["Jedes Kind reist an genau einen Ort. Alle Reiseziele sind verschieden. Wer reist wohin?",
+     "Each child visits one place. Everyone goes somewhere different. Who goes where?",
+     "Кожна дитина їде в одне місце. Усі їдуть у різні місця. Хто куди їде?"],
+    ["Jedes Kind wohnt in genau einem Haus. In jedem Haus wohnt nur eines dieser Kinder. Wer wohnt wo?",
+     "Each child lives in one house. No two of these children share a house. Who lives where?",
+     "Кожна дитина живе в одному будинку. У кожному будинку живе лише одна з цих дітей. Хто де живе?"]
+];
+// Inflected phrases in the same order as the icons in topics.
+const phrases=[
+    ["einen Hund|eine Katze|ein Kaninchen|eine Schildkröte|einen Hamster|einen Fisch",
+     "a dog|a cat|a rabbit|a turtle|a hamster|a fish",
+     null,
+     "собаки|кота|кролика|черепахи|хом’яка|рибки"],
+    [null,null,"піцу|яблуко|морозиво|бургер|кавун|виноград"],
+    [null,null,null],
+    ["einen Rucksack|ein Lineal|ein Buch|eine Schere|einen Bleistift|einen Pinsel",
+     "a backpack|a ruler|a book|scissors|a pencil|a brush",
+     "рюкзак|лінійку|книгу|ножиці|олівець|пензлик"],
+    ["nach Paris|nach New York|auf eine Insel|in die Berge|in die Wüste|auf einen Campingplatz",
+     "to Paris|to New York|to an island|to the mountains|to the desert|to a campsite",
+     "до Парижа|до Нью-Йорка|на острів|у гори|у пустелю|до кемпінгу"],
+    [null,null,"будинку 1|будинку 2|будинку 3|будинку 4|будинку 5|будинку 6"]
+];
+const ukrainianNames=["Анна","Бен","Мія","Ноа","Ліна","Алі","Тім","Софія","Лео","Еміль","Міла","Лука"];
+function person(i){
+    return lang()===3?ukrainianNames[names.indexOf(people[i])]:people[i];
+}
+function statement(i,x,negative=false,other=null){
+    const k=Number($("theme").value),l=lang()-1,a=person(i);
+    const word=j=>{
+        const list=phrases[k][negative&&k===0&&l===2?3:l];
+        const noun=list?list.split("|")[items[j]]:item(j).name;
+        return item(j).icon+" "+noun;
+    };
+    const pair=other!==null;
+    const v=word(x)+(pair?[" oder "," or "," або "][l]+word(other):"");
+    const either=pair?["entweder ","either ",""][l]:"";
+    if(l===0){
+        const obj=negative?v.replace(/ ein/," kein"):either+v;
+        return [
+            a+" hat "+obj,
+            "Das Lieblingsessen von "+a+" ist "+(negative?"nicht ":either)+v,
+            "Die Lieblingssportart von "+a+" ist "+(negative?"nicht ":either)+v,
+            a+" bringt "+obj+" mit",
+            a+" reist "+(negative?"nicht ":either)+v,
+            a+" wohnt "+(negative?"nicht ":"")+"in "+v
+        ][k];
+    }
+    if(l===1){
+        const verb=negative?" does not ":" ";
+        return [
+            a+verb+(negative?"have ":"has ")+either+v,
+            a+"’s favourite food is "+(negative?"not ":either)+v,
+            a+"’s favourite sport is "+(negative?"not ":either)+v,
+            a+verb+(negative?"bring ":"brings ")+either+v,
+            a+verb+(negative?"travel ":"travels ")+either+v,
+            a+verb+(negative?"live in ":"lives in ")+v
+        ][k];
+    }
+    const genitive=["Анни","Бена","Мії","Ноа","Ліни","Алі","Тіма","Софії","Лео","Еміля","Міли","Луки"][names.indexOf(people[i])];
+    return [
+        "У "+genitive+(negative?" немає ":" є ")+v,
+        a+(negative?" любить найбільше не ":" найбільше любить ")+v,
+        a+(negative?" любить найбільше не ":" найбільше любить ")+v,
+        a+(negative?" не приносить ":" приносить ")+v,
+        a+(negative?" не їде ":" їде ")+v,
+        a+(negative?" не живе в ":" живе в ")+v
+    ][k];
+}
 function clueText(c){
-    const a=people[c.i],b=people[c.j],label=x=>item(x).icon+" "+item(x).name;
-    const x=label(c.x);
-    if(c.type==="yes")return a+" → "+x;
-    if(c.type==="no")return [a+" hat nicht das Bild „"+x+"“. ",a+" does not have the picture “"+x+"”.",a+" не має малюнка «"+x+"»."][lang()-1];
-    if(c.type==="either")return a+" → "+x+[" oder "," or "," або "][lang()-1]+label(c.other-c.x);
-    const pairs=[a+" → "+x,b+" → "+label(c.z)];
+    if(c.type!=="xor")return statement(c.i,c.x,c.type==="no",c.type==="either"?c.other-c.x:null)+".";
+    const pairs=[statement(c.i,c.x),statement(c.j,c.z)];
     if(c.flip)pairs.reverse();
-    return ["Genau eine Zuordnung stimmt: ","Exactly one match is correct: ","Правильна рівно одна пара: "][lang()-1]+pairs.join([" oder "," or "," або "][lang()-1]);
+    return ["Nur ein Satz stimmt.","Only one statement is true.","Лише одне твердження правильне."][lang()-1]+"\n"+pairs.join(".\n")+".";
 }
 function start(){
     score.begin();n=Number($("size").value);
@@ -119,6 +199,8 @@ $("hint").onclick=()=>{
     score.fail();mark(i,correct(i)?1:-1);highlight=i;feedback="shown";refresh();
 };
 function render(){
+    $("story").textContent=stories[$("theme").value][lang()-1];
+    $("choices").textContent=items.map((_,j)=>item(j).icon+" "+item(j).name).join("  ·  ");
     $("clues").replaceChildren();
     task.clues.forEach((c,i)=>{
         const li=document.createElement("li"),b=document.createElement("button");
@@ -137,7 +219,7 @@ function render(){
     }
     people.forEach((name,r)=>{
         const row=grid.insertRow(),th=document.createElement("th");
-        th.scope="row";th.textContent=name;row.append(th);
+        th.scope="row";th.textContent=person(r);row.append(th);
         for(let j=0;j<n;j++){
             const i=r*n+j,b=document.createElement("button");
             b.onclick=()=>mark(i,cells[i]===0?-1:cells[i]===-1?1:0);
@@ -146,18 +228,24 @@ function render(){
     });
     refresh();
 }
+// Derived marks never overwrite the child's own notes.
+function excluded(i){
+    return $("auto").checked && cells[i]===0 && cells.some((v,j)=>v===1&&
+        (Math.floor(i/n)===Math.floor(j/n)||i%n===j%n));
+}
+$("auto").onchange=refresh;
 function refresh(){
     const victory=won();
     $("matrix").querySelectorAll("button").forEach((b,i)=>{
-        const v=cells[i];
+        const automatic=excluded(i),v=automatic?-1:cells[i];
         b.textContent=v===1?"✓":v===-1?"×":"?";
-        b.setAttribute("aria-label",people[Math.floor(i/n)]+" · "+item(i%n).name+" "+b.textContent);
+        b.setAttribute("aria-label",person(Math.floor(i/n))+" · "+item(i%n).name+" "+b.textContent);
         b.className=v===1?"yes":v===-1?"no":"";
         if(feedback==="wrong"&&wrong(i))b.classList.add("error");
         if(i===highlight)b.classList.add("marked");
-        b.disabled=victory;
+        b.disabled=victory||automatic;
     });
-    $("matches").textContent=victory?people.map((p,i)=>p+" "+item(task.answer[i]).icon).join(" · "):"";
+    $("matches").textContent=victory?people.map((p,i)=>person(i)+" "+item(task.answer[i]).icon).join(" · "):"";
     if(victory)score.finish();
     $("undo").disabled=victory||!past.length;
     $("check").disabled=$("hint").disabled=victory;

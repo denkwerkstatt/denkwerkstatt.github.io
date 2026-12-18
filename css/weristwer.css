@@ -17,3 +17,10 @@
 #matrix td .marked{box-shadow:inset 0 0 0 3px #e3a221}
 #matches{font-weight:bold;line-height:2;color:#12654e}
 @media(max-width:800px){.case{grid-template-columns:100%;gap:8px}.case section{padding:10px}#matrix{border-spacing:2px}}
+.story{margin:16px auto 8px;padding:14px;background:#edf5ff;border-radius:14px;line-height:1.55;color:#193e67}
+.story p{margin:6px auto;font-weight:600;white-space:pre-wrap}
+.auto{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+.auto input{width:20px;height:20px;accent-color:#245d9c;flex-shrink:0}
+#game #clues button{white-space:pre-line}
+#matrix td button:disabled{opacity:1}
+#matrix td .no:disabled{color:#657995;background:#e6edf6}
