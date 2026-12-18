@@ -529,7 +529,9 @@ function hasOneMoveSolution(state) {
     return false;
 }
 
+score.configure(generatePuzzle);
 function generatePuzzle() {
+    score.begin();
     const level = difficulty.value;
 
     maxMoves = level === "hard" ? 2 : 1;
@@ -758,6 +760,7 @@ function loadFallback(level) {
 }
 
 function startPuzzle() {
+    score.restart();
     currentState = cloneState(initialState);
 
     history = [];
@@ -958,6 +961,7 @@ function executeMove(from, to) {
         return;
     }
 
+    score.move();
     history.push(cloneState(currentState));
 
     currentState = moveInState(
@@ -975,6 +979,7 @@ function executeMove(from, to) {
         history.length === maxMoves
     ) {
         finished = true;
+        score.finish();
         feedbackKey = "success";
         feedbackType = "success";
     } else if (history.length >= maxMoves) {
@@ -1160,6 +1165,7 @@ board.addEventListener("pointercancel", () => {
 // ========================================
 
 function showHint() {
+    score.fail();
     if (finished || revealed) return;
 
     let differences = getDifferences(
@@ -1203,6 +1209,7 @@ function showHint() {
 // ========================================
 
 function showSolution() {
+    score.reveal();
     currentState = cloneState(solutionState);
 
     selected = null;

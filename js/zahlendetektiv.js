@@ -991,7 +991,9 @@ function generatePuzzle(max, level) {
 // NEUES SPIEL
 // ========================================
 
+score.configure(newTask);
 function newTask() {
+    score.begin();
 
     const max = Number(elements.range.value);
 
@@ -1097,7 +1099,9 @@ function selectNumber(number) {
         return;
     }
 
+    score.move();
     if (number === puzzle.answer) {
+        score.finish();
 
         finished = true;
 
@@ -1168,6 +1172,7 @@ function nextClue() {
 
     if (visibleClues < puzzle.clues.length) {
 
+        score.move();
         visibleClues++;
     }
 
@@ -1193,6 +1198,7 @@ function showSolution() {
 
     finished = true;
 
+    score.reveal();
     revealed = true;
 
     visibleClues = puzzle.clues.length;

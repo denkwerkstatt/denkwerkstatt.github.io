@@ -435,10 +435,6 @@ const elements = {
     patternType: $("pattern-type"),
     fullscreen: $("fullscreen"),
 
-    solved: $("solved-count"),
-    streak: $("streak-count"),
-    bestStreak: $("best-streak"),
-
     taskLabel: $("task-label"),
     instruction: $("instruction"),
     sequence: $("pattern-sequence"),
@@ -458,8 +454,7 @@ const elements = {
 
     newTask: $("new-task"),
     hint: $("hint"),
-    solution: $("show-solution"),
-    resetStatistics: $("reset-statistics")
+    solution: $("show-solution")
 };
 
 // ========================================
@@ -486,9 +481,7 @@ let hintVisible = false;
 
 let wrongAnswers = new Set();
 
-let solvedCount = 0;
-let streakCount = 0;
-let bestStreak = 0;
+
 
 let feedbackKey = "";
 let feedbackType = "";
@@ -1421,12 +1414,9 @@ function createTask() {
 // NEUE AUFGABE
 // ========================================
 
+score.configure(newTask);
 function newTask() {
-
-    if (task && !finished) {
-        streakCount = 0;
-    }
-
+    score.begin();
     let signature;
 
     for (let attempt = 0; attempt < 30; attempt++) {
@@ -1651,22 +1641,7 @@ function checkAnswer(value) {
 
         finished = true;
 
-        solvedCount++;
-
-        if (wrongAnswers.size === 0) {
-
-            streakCount++;
-
-            bestStreak = Math.max(
-                bestStreak,
-                streakCount
-            );
-
-        } else {
-
-            streakCount = 0;
-        }
-
+        score.finish();
         feedbackKey = "correct";
 
         feedbackType = "success";
@@ -1675,7 +1650,7 @@ function checkAnswer(value) {
 
         wrongAnswers.add(value);
 
-        streakCount = 0;
+        score.fail();
 
         feedbackKey = "wrong";
 
@@ -1704,6 +1679,7 @@ function toggleHint() {
         return;
     }
 
+    score.fail();
     hintVisible = !hintVisible;
 
     renderHint();
@@ -1723,7 +1699,7 @@ function showSolution() {
 
     revealed = true;
 
-    streakCount = 0;
+    score.reveal();
 
     feedbackKey = "revealed";
 
@@ -1824,36 +1800,6 @@ function renderExplanation() {
 
 // ========================================
 // STATISTIK
-// ========================================
-
-function renderStatistics() {
-
-    elements.solved.textContent = solvedCount;
-
-    elements.streak.textContent = streakCount;
-
-    elements.bestStreak.textContent = bestStreak;
-}
-
-function resetStatistics() {
-
-    if (
-        !window.confirm(
-            translate("confirmReset")
-        )
-    ) {
-        return;
-    }
-
-    solvedCount = 0;
-    streakCount = 0;
-    bestStreak = 0;
-
-    renderStatistics();
-}
-
-// ========================================
-// AUFGABENTEXT
 // ========================================
 
 function renderInstruction() {
@@ -1976,7 +1922,7 @@ function renderAll() {
 
     renderOptions();
 
-    renderStatistics();
+
 
     renderFeedback();
 
@@ -2008,10 +1954,7 @@ elements.solution.addEventListener(
     showSolution
 );
 
-elements.resetStatistics.addEventListener(
-    "click",
-    resetStatistics
-);
+
 
 elements.fullscreen.addEventListener(
     "click",

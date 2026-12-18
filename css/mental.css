@@ -46,3 +46,6 @@ section button:focus-visible,summary:focus-visible,select:focus-visible{outline:
  #stats img{grid-row:2;width:24px;height:24px;justify-self:end}
  #stats strong{font-size:20px;justify-self:start}
 }
+#stats{margin-bottom:2px}
+#reset-progress{display:block;margin:0 0 4px auto;padding:10px 12px;min-height:44px;background:transparent;border:0;border-radius:10px;font:600 15px Arial;color:#425b75;cursor:pointer;touch-action:manipulation}
+#reset-progress:hover,#reset-progress:focus-visible{background:#ffebeb;color:#972127}

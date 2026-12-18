@@ -295,7 +295,7 @@ const elements = {
 
     moveCount: $("move-count"),
     minimumMoves: $("minimum-moves"),
-    solvedCount: $("solved-count"),
+
 
     feedback: $("feedback"),
     preview: $("vehicle-preview"),
@@ -342,12 +342,12 @@ let selectedId = null;
 let hintMove = null;
 
 let minimumMoves = 0;
-let solvedCount = 0;
+
 
 let won = false;
 let busy = false;
 let solutionUsed = false;
-let countedCurrent = false;
+
 
 let drag = null;
 
@@ -1073,6 +1073,7 @@ async function generatePuzzle(level) {
 // NEUES SPIEL
 // ========================================
 
+score.configure(()=>newGame(true),()=>busy);
 async function newGame(force = false) {
 
     if (busy) {
@@ -1145,7 +1146,7 @@ async function newGame(force = false) {
 
         won = false;
         solutionUsed = false;
-        countedCurrent = false;
+        score.begin();
 
         clearFeedback();
 
@@ -1639,6 +1640,7 @@ function moveVehicle(
         return false;
     }
 
+    score.move();
     history.push(
         cloneVehicles(vehicles)
     );
@@ -1661,12 +1663,7 @@ function moveVehicle(
 
         if (!solutionUsed) {
 
-            if (!countedCurrent) {
-
-                solvedCount++;
-
-                countedCurrent = true;
-            }
+            score.finish();
 
             if (history.length === minimumMoves) {
 
@@ -1979,6 +1976,7 @@ function resetGame() {
         return;
     }
 
+    score.restart();
     vehicles = cloneVehicles(
         initialVehicles
     );
@@ -2057,6 +2055,7 @@ async function showHint() {
             return;
         }
 
+        score.fail();
         hintMove = path[0];
 
         selectedId = hintMove.id;
@@ -2156,6 +2155,7 @@ async function showSolution() {
             return;
         }
 
+        score.reveal();
         solutionUsed = true;
 
         clearFeedback();
@@ -2261,8 +2261,7 @@ function renderStats() {
     elements.minimumMoves.textContent =
         minimumMoves || "–";
 
-    elements.solvedCount.textContent =
-        solvedCount;
+
 }
 
 // ========================================
@@ -2270,6 +2269,8 @@ function renderStats() {
 // ========================================
 
 function renderButtons() {
+    const clear=document.getElementById("clearScore");
+    if(clear)clear.disabled=busy;
 
     const vehicle = vehicles.find(
         item => item.id === selectedId
