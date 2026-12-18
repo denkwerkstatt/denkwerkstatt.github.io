@@ -108,7 +108,7 @@ const categories = [
         title: "creative",
         description: "creativeDescription",
         color: "#db2777",
-        games: []
+        games: [{icon:"brush",title:"blot",description:"blotDesc",url:"../aufgaben/kleckskunst.html"}]
     },
     {
         id: "forschen",

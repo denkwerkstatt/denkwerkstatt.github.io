@@ -18,6 +18,8 @@ const translations = {
 
         creative: "Kreativwerkstatt",
         creativeDescription: "Zeichnen, gestalten und experimentieren.",
+        blot: "Kleckskunst",
+        blotDesc: "Was siehst du im Klecks? Male deine Idee dazu!",
 
         science: "Forschen & Entdecken",
         scienceDescription: "Experimentieren und Zusammenhänge verstehen.",
@@ -82,6 +84,8 @@ const translations = {
 
         creative: "Creative Workshop",
         creativeDescription: "Draw, create and experiment.",
+        blot: "Inkblot studio",
+        blotDesc: "What do you see in the inkblot? Draw it!",
 
         science: "Explore & Discover",
         scienceDescription: "Experiment and discover how things work.",
@@ -146,6 +150,8 @@ const translations = {
 
         creative: "Творча майстерня",
         creativeDescription: "Малюй, твори та експериментуй.",
+        blot: "Майстерня плям",
+        blotDesc: "Що ти бачиш у плямі? Домалюй свою ідею!",
 
         science: "Дослідження та відкриття",
         scienceDescription: "Експериментуй та пізнавай світ.",
