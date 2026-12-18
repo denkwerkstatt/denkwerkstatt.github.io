@@ -54,6 +54,18 @@ const categories = [
                 "title": "fluss",
                 "description": "flussDescription",
                 "url": "../aufgaben/fluss.html"
+            },
+            {
+                icon: "🎨",
+                title: "nonogramm",
+                description: "nonogrammDescription",
+                url: "../aufgaben/nonogramm.html"
+            },
+            {
+                icon: "🕵️",
+                title: "weristwer",
+                description: "weristwerDescription",
+                url: "../aufgaben/weristwer.html"
             }
         ]
     },

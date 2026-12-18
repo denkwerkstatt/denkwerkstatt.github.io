@@ -1,0 +1,14 @@
+#game [hidden]{display:none}
+#scroll{overflow:auto;padding:6px;max-height:70vh}
+#puzzle{margin:auto;display:grid;grid-template-columns:var(--left) repeat(var(--n),minmax(24px,1fr));grid-template-rows:var(--top) repeat(var(--n),auto);min-width:calc(var(--left) + var(--n)*24px);width:100%;border:solid #305072;border-width:0 2px 2px 0}
+#puzzle button{min-width:0;min-height:0;aspect-ratio:1;width:100%;border-radius:0;padding:0;border:solid #94aac1;border-width:1px 0 0 1px;color:#516b86;background:white;font-size:19px;line-height:1}
+#puzzle button.paint{background:#264b78;color:white}
+#puzzle button.error{box-shadow:inset 0 0 0 3px #f04453}
+#puzzle button.shown{box-shadow:inset 0 0 0 3px #ffae21}
+#puzzle .column,#puzzle .row{display:flex;position:sticky;z-index:2;background:#edf3fb;color:#20436c;font:bold 14px/17px Arial;border:1px solid white}
+#puzzle .column{top:0;white-space:pre;justify-content:center;align-items:end;padding-bottom:4px}
+#puzzle .row{left:0;white-space:nowrap;align-items:center;justify-content:end;word-spacing:2px;padding-right:5px}
+#puzzle .complete{color:#097057;background:#d9f6ec}
+#picture{width:min(100%,390px);image-rendering:pixelated;border-radius:20px;box-shadow:0 6px 24px #264b781f}
+#art{padding:18px;background:#eff8ff;border-radius:16px}
+#caption{margin-bottom:0}
