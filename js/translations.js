@@ -20,6 +20,10 @@ const translations = {
         creativeDescription: "Zeichnen, gestalten und experimentieren.",
         blot: "Kleckskunst",
         blotDesc: "Was siehst du im Klecks? Male deine Idee dazu!",
+        filmTitle: "Trickfilmstudio",
+        filmDesc: "Zeichne Bild für Bild deinen eigenen Film.",
+        animateArt: "Zum Leben erwecken",
+        artError: "Der Transfer ist fehlgeschlagen. Speichere das Bild als PNG und öffne es im Trickfilmstudio.",
 
         science: "Forschen & Entdecken",
         scienceDescription: "Experimentieren und Zusammenhänge verstehen.",
@@ -86,6 +90,10 @@ const translations = {
         creativeDescription: "Draw, create and experiment.",
         blot: "Inkblot studio",
         blotDesc: "What do you see in the inkblot? Draw it!",
+        filmTitle: "Animation studio",
+        filmDesc: "Draw your own film, one frame at a time.",
+        animateArt: "Bring to life",
+        artError: "Transfer failed. Save the PNG and open it in the animation studio.",
 
         science: "Explore & Discover",
         scienceDescription: "Experiment and discover how things work.",
@@ -152,6 +160,10 @@ const translations = {
         creativeDescription: "Малюй, твори та експериментуй.",
         blot: "Майстерня плям",
         blotDesc: "Що ти бачиш у плямі? Домалюй свою ідею!",
+        filmTitle: "Студія мультфільмів",
+        filmDesc: "Створи власний мультфільм кадр за кадром.",
+        animateArt: "Оживити",
+        artError: "Не вдалося перенести малюнок. Збережи PNG і відкрий його в студії.",
 
         science: "Дослідження та відкриття",
         scienceDescription: "Експериментуй та пізнавай світ.",

@@ -108,7 +108,8 @@ const categories = [
         title: "creative",
         description: "creativeDescription",
         color: "#db2777",
-        games: [{icon:"brush",title:"blot",description:"blotDesc",url:"../aufgaben/kleckskunst.html"}]
+        games: [{icon:"brush",title:"blot",description:"blotDesc",url:"../aufgaben/kleckskunst.html"},
+            {icon:"clapper",title:"filmTitle",description:"filmDesc",url:"../aufgaben/trickfilmstudio.html"}]
     },
     {
         id: "forschen",
