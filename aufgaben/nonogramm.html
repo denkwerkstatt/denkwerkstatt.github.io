@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nonogramm – DenkWerkstatt</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="../css/categories.css">
+  <link rel="stylesheet" href="../css/spielregeln.css">
+  <link rel="stylesheet" href="../css/logic-board.css">
+  <link rel="stylesheet" href="../css/nonogramm.css">
+</head>
+<body class="dw-page">
+<header class="dw-header">
+  <div class="language-switcher">
+    <button data-language="de">DE</button>
+    <button data-language="en">EN</button>
+    <button data-language="uk">UA</button>
+  </div>
+  <h1>🎨 <span data-i18n="nonogramm"></span></h1>
+  <p data-i18n="nonogrammDescription"></p>
+</header>
+<main>
+  <a class="dw-back" href="../kategorien/logik.html">← <span data-i18n="logic"></span></a>
+  <section id="game">
+    <details class="dw-rules">
+      <summary>📖 <span data-i18n="help"></span></summary>
+      <div class="dw-rules-content"><p data-i18n="instructions"></p></div>
+    </details>
+    <div class="tools">
+      <label><span data-i18n="sizeLabel"></span> <select id="size"><option value="5">5 × 5</option><option value="8">8 × 8</option><option value="10">10 × 10</option><option value="15">15 × 15</option><option value="20">20 × 20</option></select></label>
+      <button id="full" data-i18n="full"></button>
+    </div>
+    <div class="tools" id="pens">
+      <button id="ink" data-i18n="ink"></button>
+      <button id="cross" data-i18n="cross"></button>
+      <button id="erase" data-i18n="erase"></button>
+    </div>
+    <div id="scroll"><div id="puzzle"></div></div>
+    <div id="art" hidden><canvas id="picture"></canvas><h2 id="caption"></h2></div>
+    <div class="tools"><button id="save" hidden data-i18n="save"></button></div>
+    <div class="tools">
+      <button id="check" data-i18n="check"></button>
+      <button id="hint" data-i18n="hint"></button>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="tools">
+      <button id="undo" data-i18n="undo"></button>
+      <button id="reset" data-i18n="reset"></button>
+      <button id="next" data-i18n="next"></button>
+    </div>
+  </section>
+</main>
+<footer class="dw-footer">DenkWerkstatt</footer>
+<script src="../js/translations.js"></script>
+<script src="../js/language.js"></script>
+<script src="../js/logic-board.js"></script>
+<script src="../js/nonogramm.js"></script>
+</body>
+</html>

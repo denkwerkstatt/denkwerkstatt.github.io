@@ -37,6 +37,12 @@ const translations = {
         patternBreaker: "Muster-Knacker",
         patternBreakerDescription: "Entdecke Muster, erkenne Regeln und setze Folgen fort!",
 
+        nonogramm: "Nonogramm",
+        nonogrammDescription: "Male nach Zahlen und entdecke das versteckte Bild!",
+
+        weristwer: "Wer ist wer?",
+        weristwerDescription: "Lies die Hinweise und finde heraus, was zu wem gehört!",
+
         sudoku: "Sudoku",
         sudokuDescription: "Eine Reihe, eine Spalte, ein Block – jedes Zeichen nur einmal!",
 
@@ -95,6 +101,12 @@ const translations = {
         logicPuzzles: "Logic Puzzles",
         logicPuzzlesDescription: "Solve puzzles and think logically.",
 
+        nonogramm: "Nonogram",
+        nonogrammDescription: "Follow the numbers to reveal a hidden picture!",
+
+        weristwer: "Who’s Who?",
+        weristwerDescription: "Read the clues and match each person to an item!",
+
         sudoku: "Sudoku",
         sudokuDescription: "Use each symbol once per row, column and box!",
 
@@ -152,6 +164,12 @@ const translations = {
 
         logicPuzzles: "Логічні задачі",
         logicPuzzlesDescription: "Розв’язуй головоломки та мисли логічно.",
+
+        nonogramm: "Нонограма",
+        nonogrammDescription: "Зафарбовуй клітинки за числами та відкрий малюнок!",
+
+        weristwer: "Хто є хто?",
+        weristwerDescription: "Прочитай підказки та знайди пару для кожного!",
 
         sudoku: "Судоку",
         sudokuDescription: "Кожен знак лише раз у рядку, стовпчику й блоці!",
