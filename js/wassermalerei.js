@@ -29,7 +29,7 @@ function draw(){
  ctx.putImageData(frame,0,0);
 }
 // Each cell holds a pigment index. Inverse mapping keeps adjacent paints separate.
-function distort(src,x,y,r,kind,p,q=0){
+function distort(src,x,y,r,kind,p,q=0,strength=1){
  const left=max(0,Math.floor(x-r)),right=min(W,Math.ceil(x+r));
  const top=max(0,Math.floor(y-r)),bottom=min(H,Math.ceil(y+r));
  const step=8+sizes.comb*6,dist=Math.hypot(p,q)||1;
@@ -47,7 +47,7 @@ function distort(src,x,y,r,kind,p,q=0){
   }else{
    const across=(a*q-b*p)/dist;
    const band=kind==="comb" ? (0.5+0.5*cos(2*PI*across/step))**2 : 1;
-   const f=band*u*u;
+   const f=strength*band*u*u;
    sx-=p*f;sy-=q*f;
   }
   field[k]=src[max(0,min(H-1,round(sy)))*W+max(0,min(W-1,round(sx)))];
@@ -121,7 +121,8 @@ canvas.onpointerdown=e=>{
  finish();const [x,y]=point(e);
  if(tool==="drop"){remember();refresh();drop(x,y);return}
  canvas.setPointerCapture(e.pointerId);
- gesture={pointer:e.pointerId,x,y,used:false};
+ const fine=tool==="needle" && (e.pointerType==="touch" || canvas.getBoundingClientRect().width<=540);
+ gesture={pointer:e.pointerId,x,y,used:false,fine};
  if(tool==="spin"){
   remember();refresh();
   const start=performance.now(),src=field.slice(),radius=54+sizes.spin*24;
@@ -135,12 +136,14 @@ canvas.onpointerdown=e=>{
 canvas.onpointermove=e=>{
  const g=gesture;if(!g||e.pointerId!==g.pointer||tool==="spin")return;
  const [x,y]=point(e),dx=x-g.x,dy=y-g.y,d=Math.hypot(dx,dy);
- if(d<1)return;
+ // Accumulate short touch moves so integer sampling does not swallow slow strokes.
+ if(d<(g.fine?4:1))return;
  if(!g.used){remember();g.used=true;refresh()}
- const r=tool==="comb"?110+sizes.comb*14:22+sizes.needle*11;
+ const r=tool==="comb"?110+sizes.comb*14:g.fine?5+sizes.needle*6:22+sizes.needle*11;
+ const strength=g.fine ? 0.28+.05*sizes.needle:1;
  const n=min(48,Math.ceil(d/min(14,r*.22))),buf=scratch;
  for(let i=1;i<=n;i++){
-  buf.set(field);distort(buf,g.x+dx*i/n,g.y+dy*i/n,r,tool,dx/n,dy/n);
+  buf.set(field);distort(buf,g.x+dx*i/n,g.y+dy*i/n,r,tool,dx/n,dy/n,strength);
  }
  g.x=x;g.y=y;draw();
 };
