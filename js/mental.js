@@ -1,6 +1,8 @@
 "use strict";
 (() => {
 const copy={
+ erase:"Fortschritt zurücksetzen|Reset progress|Скинути прогрес",
+ confirm:"Runden, Serie und beste Serie für dieses Spiel in diesem Browser löschen und eine neue Aufgabe starten? Das lässt sich nicht rückgängig machen.|Clear rounds, streak and best streak for this game in this browser and start a new round? This cannot be undone.|Скинути кількість раундів, серію та найкращу серію для цієї гри в цьому браузері й почати нове завдання? Цю дію неможливо скасувати.",
  rules:"Spielregeln|How to play|Правила гри",
  how0:"Tippe zuerst zwei Zahlen an, dann das Ergebnis. Achte auf das Rechenzeichen. Bei Minus und beim Teilen kommt die größere Zahl zuerst. Tippe erneut, um eine Zahl abzuwählen.|Tap two numbers, then the result. Check the sign. For subtraction and division, start with the larger number. Tap again to deselect.|Натисни два числа, а потім результат. Зважай на знак дії. При відніманні й діленні починай з більшого числа. Натисни ще раз, щоб скасувати вибір.",
  how1:"Tippe eine Rechnung und das passende Ergebnis an. Finde alle Paare. Du darfst auch mit dem Ergebnis beginnen.|Tap a calculation and its answer. Find all pairs. You can start with the answer too.|Натисни вираз і його значення. Знайди всі пари. Можна почати з відповіді.",
@@ -93,6 +95,14 @@ function start(){
  round=[hunt,pairs,goal][mode]($("level").selectedIndex);
  started=done=false;reset();
 }
+function resetProgress(){
+ if(!window.confirm(tr("confirm")))return;
+ stats=[0,0,0];
+ save();
+ // Discard the unfinished attempt without counting it as a skipped round.
+ started=false;
+ start();
+}
 function pick(i){
  started=true;msg="";
  if(mode===0){
@@ -173,6 +183,7 @@ function render(){
  stats.forEach((value,i)=>$("score"+i).textContent=value);
 }
 document.addEventListener("DOMContentLoaded",()=>{
+ $("reset-progress").onclick=resetProgress;
  $("level").onchange=$("next").onclick=start;
  document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",render));
  start();

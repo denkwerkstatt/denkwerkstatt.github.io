@@ -1,0 +1,15 @@
+.dw-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px;width:100%;max-width:860px;margin:0 auto 6px;font-family:Arial,sans-serif}
+.dw-progress>div{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:10px;padding:10px 4px;background:white;border-radius:14px;box-shadow:0 3px 12px #173a6010;text-align:left;line-height:1.2}
+.dw-progress img{width:34px;height:34px;grid-row:span 2}
+.dw-progress span{font-size:15px;font-weight:600;color:#425b75}
+.dw-progress strong{font-size:24px;color:#193e67}
+#game .dw-progress #clearScore,main .dw-progress #clearScore{grid-column:1/-1;justify-self:end;width:auto;min-height:44px;background:transparent;border:0;border-radius:10px;color:#425b75;padding:10px 12px;font:600 15px Arial;cursor:pointer;touch-action:manipulation;box-shadow:none}
+#game .dw-progress #clearScore:hover,main .dw-progress #clearScore:hover,#game .dw-progress #clearScore:focus,main .dw-progress #clearScore:focus{background:#ffebeb;color:#972127}
+@media(max-width:720px){
+ .dw-progress{gap:5px}
+ .dw-progress>div{grid-template-columns:auto auto;text-align:center;gap:4px;padding:8px 2px}
+ .dw-progress span{grid-row:1;grid-column:1/-1;font-size:13px;overflow-wrap:anywhere}
+ .dw-progress img{grid-row:2;width:24px;height:24px;justify-self:end}
+ .dw-progress strong{font-size:20px;justify-self:start}
+}
+@media(max-width:440px){.dw-progress{grid-template-columns:repeat(2,minmax(0,1fr))}}

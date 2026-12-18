@@ -391,7 +391,9 @@ function generateSecretCode(length) {
 // NEUES SPIEL
 // ========================================
 
+score.configure(startNewGame);
 function startNewGame() {
+    score.begin();
 
     codeLength = Number(elements.difficulty.value);
 
@@ -610,6 +612,7 @@ function handleDigit(digit) {
             return;
         }
 
+        score.move();
         currentCode.push(digit);
     }
 
@@ -730,6 +733,7 @@ function checkCode() {
     if (result.exact === codeLength) {
 
         gameFinished = true;
+        score.finish();
         gameSolved = true;
 
         setFeedback("success", "success");
@@ -1018,6 +1022,7 @@ function showSolution() {
         return;
     }
 
+    score.reveal();
     gameFinished = true;
 
     gameSolved = false;
